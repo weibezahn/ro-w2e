@@ -1,0 +1,485 @@
+# BASE parameter set: the 2026 data vintage (base year 2026, decision dates 2026-2035). Inputs come from scripts/00_download_data.jl and
+# the processing scripts 01..19 (scripts/01_process_rates.jl onwards), which write data/processed/ and data/params/calibration/.
+# Paths under data/raw/ are listed in data/raw/MANIFEST.csv and retrieved by scripts/00_download_data.jl; the raw files are not part of the repository.
+# Every entry: value, unit, source, retrieved, basis (source / derived / setting), note (+ price_base_year for monetary values).
+# basis: source = taken from a document; derived = computed from sources by a script or by arithmetic; setting = a model assumption with a stated reason.
+# retrieved = date of retrieval of the source (or of the calculation for settings).
+# Series are CSVs (year,value) in data/processed/ and carry the same metadata.
+
+[meta]
+name = "base"
+base_year = 2026                 # real-EUR base year and first decision year (a setting)
+first_year = 2026
+last_year = 2062                 # covers the longest variant: investment in 2035, 3 build years, 25 operating years
+deflator = "hicp_ea"            # euro area HICP: converts price_base_year -> base_year
+
+# ------------------------------------------------------------------ plant
+[plant.name]
+value = "ARC"
+unit = "-"
+source = "case plant: Amager Resource Center (ARC), Copenhagen"
+retrieved = "2026-11-24"
+basis = "setting"
+note = ""
+
+[plant.capacity_el]
+value = 37.8
+unit = "MW_el"
+source = "ARC annual report 2024, p. 13 (298 GWh electricity sold) / 8,760 h / 0.90 utilisation"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "full-load capacity: 37.8 MW x 90% (observed utilisation 2017-21) x 8,760 h = 298 GWh, ARC's reported sales of 2024. The sales divided by 8,760 h (31.5 MW) are an average that already contains the utilisation, so the capacity is the average divided by the utilisation, which applies the utilisation once. Robustness: annual average of the 2024 sales, 34.0 MW electricity"
+
+[plant.capacity_th]
+value = 175.4
+unit = "MW_th"
+source = "ARC annual report 2024, p. 13 (1,383 GWh heat sold) / 8,760 h / 0.90 utilisation"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "full-load capacity, see electricity (1,383 GWh / 8,760 / 0.90 = 175.4 MW). The 2024 heat figure may include heat from heat pumps and turbine bypass (the report does not separate it). Robustness: annual average of the 2024 sales, 157.9 MW heat"
+
+[plant.loss_el]
+value = 19.1855
+unit = "MW_el"
+source = "DEA datasheets 401.a/401.b (capture and liquefaction, 12.10 MW) plus the heat pump's electricity (7.08 MW); scripts/10_process_capture_energy.jl, 14_process_heat_pump.jl"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "51% of electricity production (DEA range 15-50%). Without heat recovery the loss would be 10.2 MW_el (DEA capture energy only). Robustness: DEA values without heat pump"
+
+[plant.loss_th]
+value = 0.0
+unit = "MW_th"
+source = "the capture plant takes 33.0 MW of heat (scripts/10_process_capture_energy.jl); the heat pump (scripts/14_process_heat_pump.jl) gives all of it back to district heating"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "heat lost to district heating after heat recovery via heat pumps (a setting: the DEA capture catalogue excludes heat pumps, so the heat recovery is added as a separate investment). Without the heat pump the loss is 33.0 MW (19% of heat production; DEA range 15-30% of heat, 19.9 MW in the DEA-only sizing), see the robustness variant"
+
+[plant.buildtime]
+value = 3
+unit = "years"
+source = "DEA, Technology Data for Carbon Capture, Transport and Storage, datasheet 401.b (post-combustion capture, large biomass plant), row 'Construction time': 3 years (401.a: 2.5 years)"
+retrieved = "2026-11-27"
+basis = "source"
+note = "construction lag L, whole years. Robustness variant: 2 years"
+
+[plant.lifetime]
+value = 20
+unit = "years"
+source = "setting: below the DEA technical lifetime of 25 years (datasheets 401.a/401.b) because the host incinerator (opened 2017; Danish plants run 20 to 40 years, mean 30, Brogaard et al. 2013; the old Amager plant ran about 45 years) and the political aim to cut Danish incineration capacity limit the years of operation"
+retrieved = "2026-11-27"
+basis = "setting"
+note = "operating life N: 20 years is a middle ground between diverging inputs, our own reasoning and not a measurement. The inputs: DEA technical lifetime 25 years; host plant opened 2017 with a typical life of 20 to 40 years; the political aim to cut incineration capacity (shorter); large, growing owner municipalities that are likely to reinvest in the host plant at the end of its life (longer). 20 years is the middle ground (a setting). Operation ends in 2049 after a decision in 2026 (host age 32) and in 2057 after a decision in 2035 (host age 40). Robustness variants: 25 years (DEA) and 15 years"
+
+[plant.emission_factor_fossil]
+value = 79.48
+unit = "tCO2/TJ"
+source = "KEFM, KF26 national energy balance, sheet of weighted emission factors (2024 onwards); KF26 waste note: 79.5 t fossil CO2 per TJ fossil waste"
+retrieved = "2026-11-19"
+basis = "source"
+note = "94.44 is the factor used until 2017 in the same table (robustness variant); DCE updated it in 2026 (it fell to 75.5-79.5 from 2018)"
+
+[plant.emission_factor_biogenic]
+value = 112.8
+unit = "tCO2/TJ"
+source = "KEFM, KF26 assumptions note on waste incineration (12 May 2026): 112.8 t biogenic CO2 per TJ biogenic waste (2024)"
+retrieved = "2026-11-19"
+basis = "source"
+note = "consistent with the note's totals: 47.4 t biogenic and 46.1 t fossil CO2 per TJ of waste burnt (93.5 in total) at a fossil energy share of 58%. The energy balance's weighted-factor sheet still shows 86.18, not updated; robustness variant. Alternative values (107.6) are used in the robustness variant of the waste composition"
+
+# ------------------------------------------------------------------ costs
+[costs.capex_capture]
+value = 276_688_442.0
+unit = "EUR"
+price_base_year = 2020
+source = "DEA, Technology Data for Carbon Capture, Transport and Storage, datasheets 401.a/401.b (Feb 2024), interpolated to 2026; scripts/08_process_costs.jl"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "simple average of the specific investment of the small (32 t/h) and large (164 t/h) plant, 4.23 mill EUR per t/h in 2026, times the plant's capture capacity of 65.4 t/h (full-load emissions x 90%). The datasheets are in 2020 EUR (sheet Index); the loader converts them from 2020 (x1.25) to 2026"
+
+[costs.capex_transport]
+value = 19_272_960.0
+unit = "EUR"
+price_base_year = 2020
+source = "DEA, Technology Data for Carbon Capture, Transport and Storage, datasheet co2 terminals: 14,000 t terminal, 1,377 EUR/t in 2026 (interpolated 2020-2030)"
+retrieved = "2026-11-19"
+basis = "source"
+note = "intermediate storage terminal (14,000 tCO2); pier CAPEX assumed 0 (existing pier)"
+
+[costs.capex_heatpump]
+value = 30_848_995.0
+unit = "EUR"
+price_base_year = 2025
+source = "DEA, Technology Data for Generation of Electricity and District Heating (Aug 2026), sheet 40 Comp. hp, waste heat 10 MW, 2030 column; scripts/14_process_heat_pump.jl"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "heat pump that gives the capture plant's low-grade (50 C) waste heat back to district heating, a modelling setting, not taken from the design of the reference plant (see plant.loss_th). 33.0 MW of heat delivered at COP 4.7 and 0.936 mill EUR/MW = 30.8 m EUR (2025 EUR); contingency and learning are applied like the capture CAPEX. The DEA capture catalogue says its datasheets exclude the heat pumps. Robustness: no heat pump (heat lost)"
+
+[costs.contingency]
+value = 0.225
+unit = "share of CAPEX"
+source = "NETL, Cost Estimation Methodology for NETL Assessments of Power Plant Performance (Feb 2021): project contingency of 15 to 30 percent of the bare erected cost, EPC fees and process contingency for budget-type estimates (AACE Class 4 or 5); the DEA catalogue (ens.dk/media/3323/download) excludes contingency, owner's predevelopment costs and interest during construction"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "midpoint of the NETL range of 15 to 30%, applied to capture, terminal and heat pump CAPEX. The NETL process contingency (5 to 20% for a technology with full-sized modules operated) is not added. Robustness: 15%, 30% and 40%, and CAPEX +-20%"
+
+[costs.learning_capex]
+value = 0.0163188
+unit = "1/year"
+source = "implied by the DEA datasheets 401.a/401.b: specific investment 2026 to 2050 (4.23 to 2.85 mill EUR per t/h), scripts/08_process_costs.jl"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "CAPEX scaled by (1 - rate)^(years since base year). Constant-rate fit to the datasheet's own decline (which is front-loaded: -4%/yr to 2030, -1.5%/yr to 2040). Robustness variant: 1% (Stenström et al. 2024)"
+
+[costs.opex_capture]
+value = 9_869_948.0
+unit = "EUR/year"
+price_base_year = 2020
+source = "DEA datasheets 401.a/401.b, interpolated to 2026; scripts/08_process_costs.jl"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "fixed O&M 0.129 mill EUR per t/h x 65.4 t/h = 8.44m, plus variable O&M 2.5 EUR/t x 573,000 t captured per year (mean 2030-2050) = 1.43m"
+
+[costs.opex_heatpump]
+value = 892_110.0
+unit = "EUR/year"
+price_base_year = 2025
+source = "DEA, Technology Data for Generation of Electricity and District Heating (Aug 2026), sheet 40 Comp. hp, waste heat 10 MW; scripts/14_process_heat_pump.jl"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "fixed O&M 2,095 EUR/MW/year x 33.0 MW plus variable O&M 3.02 EUR/MWh x heat delivered at 94% utilisation. The heat pump's electricity (7.1 MW) is in the plant's electricity loss"
+
+[costs.opex_transport]
+value = 20.5313
+unit = "EUR/tCO2"
+price_base_year = 2020
+source = "DEA datasheet 423 CO2 ship transport (10,000 t ship, 2020 EUR) at the project's own volume; scripts/11_process_ship_transport.jl"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "Setting: a dedicated ship (a single project uses its own ship; the share of a fully used shared ship is the lower variant). Annualised ship capex (8% over 40 years) and fixed O&M, divided by the project's mean captured tonnes 2030-2050 (573 kt a year), plus fuel at 0.028 EUR/MJ for a cycle of 74 h on the datasheet's route of 700 km each way (about the sea distance Copenhagen - Nini West, 690 km, an approximate map distance). The share of a fully used shared ship would cost 14.0 EUR/t (variant). Route variants: Havnsø by ship 155 km (17.2 EUR/t), Havnsø by onshore pipeline 100 km (20.8 EUR/t, datasheet 421), Northern Lights 900 km (21.7 EUR/t); the tariffs of 300 and 500 DKK/t in the scenario annex of the Copenhagen Carbon Capture Cluster (C4, 2023) also remain variants"
+
+[costs.opex_storage]
+value = 16.1073
+unit = "EUR/tCO2"
+price_base_year = 2020
+source = "DEA datasheet 451.3c Offshore storage in depleted oil/gas fields, 5 Mt/y, interpolated to 2026; scripts/08_process_costs.jl"
+retrieved = "2026-11-24"
+basis = "source"
+note = "Setting: the storage cost is shared. The plant pays its share of a hub that other customers fill, so the cost per tonne is the cost at the size of the selected site. The site is Greensand Future (Nini West), the only approved Danish site, whose developers aim at 4 to 8 Mt/y by 2030 (the permit of 2025 covers 2.4 Mt at 0.3 Mt/y in a first phase), which matches the 5 Mt/y datasheet. Variants: hubs of 3 and 1 Mt/y (offshore) and onshore storage at Havnsø (3 Mt/y). All-in cost per tonne stored: investment 3.62, decommissioning 0.78, fixed O&M 1.34, variable O&M 6.58, energy 2.84, pre-FID 0.11, post-closure monitoring 0.56 (2020 EUR)."
+
+[costs.learning_opex]
+value = 0.0058538
+unit = "1/year"
+source = "implied by the DEA datasheet 451.3c storage cost, 2026 to 2050 (16.1 to 14.0 EUR/t); scripts/08_process_costs.jl"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "applies to the per-tonne transport and storage OPEX (capture O&M has no learning). Robustness variant: 1% (Stenström et al. 2024)"
+
+# ------------------------------------------------------------------ finance
+[finance.risk_premium]
+value = 0.04532
+unit = "1/year"
+source = "build-up from Damodaran's January 2026 data (data/raw/finance/) and Moody's study of project finance defaults (2017), scripts/09_process_risk_premium.jl, data/params/calibration/risk_premium.toml"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "discount rate for an investment decided in year t = series real_riskfree[t] + risk_premium (unlevered, real). Debt 38.5% = D/(D+E) of Environmental & Waste Services, Western Europe (D/E 0.626, betaEurope.xls): Ba2 spread 2.56% + 0.45% construction premium (Moody's: marginal default rate of about 1.5% in the first two years after financial close times a loss of 29.8%) = 3.00%. Equity 61.5%: asset beta 0.80 (Damodaran, Environmental & Waste Services, Western Europe, unlevered and corrected for cash) x historical premium of stocks over T-bonds 1983-2025, 6.84% (Damodaran histretSP.xls) = 5.49%. Cross-check of the beta: monthly returns of 10 listed capture technology and waste firms against their home indices, unlevered with firm debt and cash, give a mean of 0.83 (scripts/13_process_peer_betas.jl, data/raw/finance/peer_prices). No source for an illiquidity premium, so none is added. Variants: implied market premium of January 2026 (4.23%) gives 3.2%; the mean asset beta of the listed capture technology firms (1.29, scripts/13_process_peer_betas.jl) gives 6.6%; add-on premia of one point each for illiquidity and construction give 4.9%; with the historical premium and the add-ons 7.1%. The DEA catalogue (chapter 1.10, real prices throughout) uses costs of capital of 3.5% (social), 8% and 10% (investors); our total real rate is 1.7% + 4.5% = 6.3%"
+
+[finance.tax_rate]
+value = 0.0
+unit = "share"
+source = "setting: baseline before tax (see the note); Danish law checked (act no. 745 of 13 June 2023, data/raw/tax/law_2023_745_affaldsforbraending.pdf; corporate tax act section 17: 22%)"
+retrieved = "2026-11-24"
+basis = "setting"
+note = "Set to 0 (see below). Law: act 745/2023 section 4 amends the corporate tax act (section 1(1) no. 2 f, which taxes municipalities' electricity business including heat from co-production, and section 3(7)) from 1 January 2025; the rate is 22%. The state-dependent valuation (option value, risk-neutral calibration) requires cash flows that are linear in prices and the model's tax, rate x max(EBIT, 0), is not, so it refuses tax_rate > 0. Taxation with full loss offset (linear in prices) would be a model extension."
+
+[finance.public_premium]
+value = 0.0
+unit = "1/year"
+source = "convention of public cost-benefit analysis: public payments are discounted at the risk-free rate of the ECB AAA euro curve (series real_riskfree)"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "public cost is discounted at real_riskfree[decision year] + public_premium. The state bears no project risk, and its borrowing cost is close to the AAA curve, so the premium is zero. Vary in robustness"
+
+# ------------------------------------------------------------------ markets
+[markets.fx_dkk_per_eur]
+value = 7.4752
+unit = "DKK/EUR"
+source = "ECB euro foreign exchange reference rate of 2026-11-16 (data/raw/ecb/fx_dkk_per_eur.csv)"
+retrieved = "2026-11-17"
+basis = "source"
+note = "used to build the EUR series from DKK sources; the CO2 tax series was converted with the same rate (7.4752)"
+
+[markets.heat_price_share]
+value = 0.6316
+unit = "share of electricity price"
+source = "Forsyningstilsynet, waste-heat price cap for 2026: 100 DKK/GJ for plants with electricity production (data/raw/heat/); scripts/12_process_heat_price.jl"
+retrieved = "2026-11-24"
+basis = "derived"
+note = "heat price = share * electricity price. 100 DKK/GJ = 48.2 EUR/MWh (at 7.4752 DKK/EUR) divided by the 2026 electricity price (AF26, 76.3 EUR/MWh) = 0.63. The cap of the Utility Regulator is a simple average of the production costs of reference technologies (chip boiler, air-to-water heat pump, chip CHP; weights 25/25/50 with electricity production) from the notified costs of district heating companies (interval 18-115 DKK/GJ); it is not the price that the waste plants notified. The share is kept constant although the cap follows alternative heat costs, not the electricity price. Robustness: 0.5 and 0.8"
+
+[markets.free_allowances_2025]
+value = 40350.0
+unit = "tCO2/year"
+source = "Commission list of free allocation 2026-2030, OJ C/2026/5089 of 5.10.2026, I/S Amager Ressourcecenter, installation 202197 (data/raw/markets/); confirmed by the Union Registry allocation history of installation 202197 (data/raw/markets/eutl_allocation_history_202197_phase4.xlsx: 40,350 t a year 2026-2030, added 4.8.2026)"
+retrieved = "2026-11-27"
+basis = "source"
+note = "scaled by series free_allowance_share. The registry history also shows that the first allocation for 2021-2025 (July 2021) was 35,924 to 32,231 t and was raised by updates to 55,235 to 52,629 t (June 2025); the Commission lists give the current values. Phase 3 (2013-2020) fell from 151,298 to 49,826 t"
+
+[markets.ne_price_initial]
+value = 157.97
+unit = "EUR/tCO2"
+price_base_year = 2026
+source = "Puro.earth / Nasdaq CORCX carbon removal price index, October 2026 (data/raw/removal_units/)"
+retrieved = "2026-11-19"
+basis = "source"
+note = "price of one removal unit at the first decision date. The composite index tracks all certificates and the biochar index (CORCCHAR 152.6) stands close to it; permanent removals through BECCS are probably priced higher (our judgement, not stated by the source), so this is a lower reference. The index moved 138, 150, 134, 158 over July-October 2026. Sensitivity: robustness variants -30% and +30%"
+
+# ------------------------------------------------------------------ stochastic processes
+# Each price = mean path x mean-one lognormal shock; the log-deviation is Brownian (kappa = 0) or Ornstein-Uhlenbeck (kappa > 0).
+# Mean paths: ETS and electricity = the series below; removal price = ne_price_initial * exp(ne_drift * (t - first_year)).
+# The process parameters are calibrated in scripts/15_calibrate_electricity.jl, 16_calibrate_ets.jl, 17_estimate_correlation.jl and 18_estimate_removal_price.jl.
+
+[processes.ets_sigma]
+value = 0.35169429307479483
+unit = "1/sqrt(year)"
+source = "own estimate, scripts/16_calibrate_ets.jl: month-end prices from EEX EUA primary-auction clearing prices 2018-2026"
+retrieved = "2026-11-19"
+basis = "derived"
+note = "Brownian; standard error 0.024. Sample from 2018: the variance of monthly changes in 2012-2017 (prices 3-8 EUR/t, before the market stability reserve reform) is 2.7 times higher (sigma 0.58; all years 2012-2026: 0.46). Daily returns give 0.42, monthly means 0.29; variance ratio of 3, 6, 12 month changes 0.87, 0.87, 0.98 (random walk); see data/params/calibration/ets_fit.toml"
+
+[processes.el_sigma]
+value = 0.7771841310837063
+unit = "1/sqrt(year)"
+source = "own OU fit, scripts/15_calibrate_electricity.jl (Energinet DK2 monthly prices 2010-2026, deflated with HICP)"
+retrieved = "2026-11-19"
+basis = "derived"
+note = "diffusion parameter of the log-OU deviation (stationary sd 0.57); standard error 0.04; 0.65 when 2021-2023 is excluded; see data/params/calibration/electricity_fit.toml"
+
+[processes.ne_sigma]
+value = 0.21781946
+unit = "1/sqrt(year)"
+source = "own estimate, scripts/18_estimate_removal_price.jl, from six observations of the Puro.earth / Nasdaq CORCX index (data/processed/corcx_observations.csv)"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "realised volatility of the log changes between the observations, 0.218 with standard error 0.069 (five changes over one year). Observations: year-start and April levels implied by the percentage changes on the Puro.earth page, July and August read from its chart, September and October from the page. The monthly series is a commercial product, so the sample is short. Bounds as robustness: 0.10 (long-term offtake contracts) and 0.50 (monthly changes of the index inflated by changes in the mix of deals); EU ETS since 2018 gives 0.35"
+
+[processes.ets_kappa]
+value = 0.0
+unit = "1/year"
+source = "own check, scripts/16_calibrate_ets.jl"
+retrieved = "2026-11-19"
+basis = "derived"
+note = "Brownian: variance ratios close to one. An OU fit to month-end prices 2018-2026 gives kappa 0.55 (se 0.19) around a constant mean, which mostly reflects the level shift of 2018 (5 to 25 EUR/t) and the trend since; mean reversion is a robustness variant"
+
+[processes.el_kappa]
+value = 0.9384368271158148
+unit = "1/year"
+source = "own OU fit, scripts/15_calibrate_electricity.jl (Energinet DK2 monthly prices 2010-2026, deflated with HICP)"
+retrieved = "2026-11-19"
+basis = "derived"
+note = "log-OU around the AF26 path; half-life 0.74 years; standard error 0.38 (sample dependent: 2.3 for 2010-2020, 0.8-0.9 for 2015-2026); see data/params/calibration/electricity_fit.toml"
+
+[processes.ne_kappa]
+value = 0.0
+unit = "1/year"
+source = "own estimate, scripts/18_estimate_removal_price.jl, from six observations of the Puro.earth / Nasdaq CORCX index (data/processed/corcx_observations.csv)"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "six observations cannot test mean reversion against the Brownian null, so the Brownian model is used (long-term offtake contracts and a cost-based floor would suggest some). Robustness: all factors mean-reverting"
+
+[processes.y0_ets]
+value = -0.013836078601936077
+unit = "log deviation"
+source = "own calculation, scripts/16_calibrate_ets.jl (EEX auction clearing prices)"
+retrieved = "2026-11-19"
+basis = "derived"
+note = "log of the mean of the last 20 auction prices (2026-10-20 to 2026-11-19, 87.6 EUR/t) over the expected 2026 price (88.8, Finansministeriet path)"
+
+[processes.y0_el]
+value = 0.44117501036861534
+unit = "log deviation"
+source = "own calculation, scripts/15_calibrate_electricity.jl (Energinet DK2)"
+retrieved = "2026-11-19"
+basis = "derived"
+note = "log of the hours-weighted mean real price of the last 12 months (2025-12 to 2026-11, 118.5 EUR/MWh) over the expected 2026 price (76.3); November 2026 is a partial month"
+
+[processes.y0_ne]
+value = 0.0
+unit = "log deviation"
+source = "follows from ne_price_initial (CORCX, October 2026)"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "by construction: ne_price_initial is the current price, so the starting deviation from the expected path is zero"
+
+[processes.ne_drift]
+value = 0.0
+unit = "1/year"
+source = "own estimate, scripts/18_estimate_removal_price.jl, from six observations of the Puro.earth / Nasdaq CORCX index (data/processed/corcx_observations.csv)"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "mean log change 0.16 a year with standard error 0.22 (t = 0.7): not different from zero, so the real-world expected path of the removal-unit price has no trend. The CORCX rose 17% in the first ten months of 2026. Robustness: +2% a year"
+
+[processes.corr_ets_el]
+value = 0.06696088
+unit = "correlation"
+source = "own estimate, scripts/17_estimate_correlation.jl: monthly shocks of the EEX auction price (month-end, 2018-2026) and the DK2 electricity price (AR(1) innovations of the deseasonalised log real price), n = 107"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "standard error 0.097; 0.083 for 2012-2026 and 0.215 without 2021-2023. The 0.22 value without 2021-2023 is a robustness variant"
+
+[processes.corr_ets_ne]
+value = 0.0
+unit = "correlation"
+source = "own estimate, scripts/18_estimate_removal_price.jl, from six observations of the Puro.earth / Nasdaq CORCX index (data/processed/corcx_observations.csv)"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "only three consecutive monthly pairs exist; a correlation is significant at 5% only above 0.997 in absolute value, so none can be detected and the model uses zero. Robustness: 0.3 and 0.6"
+
+[processes.corr_el_ne]
+value = 0.0
+unit = "correlation"
+source = "own estimate, scripts/18_estimate_removal_price.jl, from six observations of the Puro.earth / Nasdaq CORCX index (data/processed/corcx_observations.csv)"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "as for corr_ets_ne: three monthly pairs cannot reject zero"
+
+# ------------------------------------------------------------------ numerics
+[numerics.n_paths_train]
+value = 50_000
+unit = "paths"
+source = "choice"
+retrieved = "n/a"
+basis = "setting"
+note = "paths used to estimate the LSMC exercise rule"
+
+[numerics.n_paths_eval]
+value = 100_000
+unit = "paths"
+source = "choice"
+retrieved = "n/a"
+basis = "setting"
+note = "independent paths used to evaluate the rule; sets the simulation standard errors"
+
+[numerics.seed]
+value = 20241
+unit = "seed"
+source = "choice"
+retrieved = "n/a"
+basis = "setting"
+note = "seed of the StableRNG stream; the same shocks are reused for every scenario (common random numbers)"
+
+[numerics.basis_degree]
+value = 2
+unit = "degree"
+source = "setting: in a one-factor case the value at degree 2 agrees with an exact dynamic programme (checked by the authors; the check is not part of this repository)"
+retrieved = "n/a"
+basis = "setting"
+note = "degree of the polynomial in price-level indices"
+
+[numerics.ndates]
+value = 10
+unit = "years"
+source = "setting: ten annual decision dates, 2026-2035"
+retrieved = "2026-11-27"
+basis = "setting"
+note = "number of annual decision dates from first_year; the window length is a setting"
+
+# treatment of the removal price over the project life (contract years at the locked price, spot afterwards)
+[removal.lock_years]
+value = 10
+unit = "years"
+source = "offtake contracts for BECCS: Stockholm Exergi with Microsoft (3.33 Mt over ten years, announced 6 May 2024, stockholmexergi.se), Orsted with Microsoft (one million tonnes over ten years, 22 May 2024, orsted.com)"
+retrieved = "2026-11-27"
+basis = "source"
+note = "years of the contract: the removal units of the first ten operating years are sold at the price of the decision year (the Danish CCS fund pays for 15 years, see the policy instruments). Robustness variant: 6 years"
+
+[removal.lock_discount]
+value = 1.0
+unit = "share of price retained"
+source = "no source for a discount; after the contract the units sell at the spot price"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "share of the SPOT price received after the contract years (after_contract_spot = 1). A discount could be argued because units sold after the project exists are likely of lower quality than the offtake units (own argument, no source). Robustness variants: 75% and 50% of spot"
+
+[removal.after_contract_spot]
+value = 1
+unit = "flag"
+source = "setting: contract years at the decision-year price, spot price afterwards (follows the BECCS offtake contracts, see removal.lock_years)"
+retrieved = "2026-11-27"
+basis = "derived"
+note = "1 = locked price for the contract years, spot price afterwards; 0 = the locked price (times the discount share) for all years"
+
+# ------------------------------------------------------------------ series (CSV: year,value)
+[series.utilization]
+file = "utilization.csv"
+unit = "share"
+source = "assumption bounded by sources: observed 90% (DEA 2017-2021), cap from the KF26 assumptions note on waste incineration (the furnaces are shut down for three weeks every summer for maintenance, as stated in the technology catalogue), scripts/07_process_plant_series.jl"
+retrieved = "2026-11-19"
+basis = "derived"
+note = "ASSUMPTION: 90% in 2025 rising linearly to 94.2% (= 1 - 21/365, the cap implied by three weeks of annual maintenance shutdown) in 2030, constant after. The cap follows from the three weeks of shutdown in the KF26 note, which also appear as planned outage in the DEA datasheets 401.a/401.b; the DEA catalogue assumes 8,000 full-load hours (91.3%). Robustness: path to 99% in 2030 (a sensitivity without a source; not attainable with three weeks of shutdown), 91.3% constant"
+
+[series.capture_rate]
+file = "capture_rate.csv"
+unit = "share"
+source = "DEA datasheets 401.a/401.b row 'CO2 capture rate, net': 90% in 2020-2030, 95% in 2040-2050 (data/raw/plant/dea_ccts_datasheets.xlsx); scripts/07_process_plant_series.jl"
+retrieved = "2026-11-24"
+basis = "source"
+note = "90% to 2030, linear to 95% in 2040, constant after (calendar-year path; a plant built later does not get later-vintage technology in this model). The cost inputs belong to the 90% plant. Robustness: sensitivities without a source: ramp to 95% by 2030, flat 90%, 85%"
+
+[series.fossil_share]
+file = "fossil_share.csv"
+unit = "share of energy production"
+source = "KEFM, Klimastatus og -fremskrivning 2026 (KF26), national energy balance: energy content of fossil and biogenic waste in the conversion sector (data/raw/fossil/, scripts/06_process_fossil_share.jl)"
+retrieved = "2026-11-19"
+basis = "derived"
+note = "fossil / (fossil + biogenic) energy content of the waste burnt in Danish waste incineration plants: 54% in 2026-2030, 52% in 2031-2033, 48% from 2034 (falls as more plastic is sorted out for recycling); held after 2050. The same table gives the 45% to 58% history of the KF26 note, which confirms the identification. National average: the plant's own mix may differ. Robustness: path 10 points higher and lower"
+
+[series.price_ets]
+file = "price_ets.csv"
+unit = "EUR/tCO2"
+price_base_year = 2026
+source = "Finansministeriet, ETS1 allowance price projection (DKK/tCO2, 2026 prices, 2026-2050) as published in Energistyrelsen AF26, public data set, sheet CO2-kvotepris; converted at the ECB rate of 2026-11-16; scripts/03_process_af26.jl"
+retrieved = "2026-11-17"
+basis = "source"
+note = "expected path (mean path of the process); 2051-2062 continue at the 2040-2050 average real growth of 5.04% a year (assumption)"
+
+[series.free_allowance_share]
+file = "free_allowance_share.csv"
+unit = "share of free_allowances_2025"
+source = "KEFM, Klimastatus og -fremskrivning 2024, annex on waste incineration (data/raw/tax/), via scripts/05_process_free_allowances.jl"
+retrieved = "2026-11-24"
+basis = "source"
+note = "Danish waste plants above 20 MW have been in the quota system since 2013 and receive free allowances by district-heat deliveries; the ministry assumes the allocation continues to 2030 (benchmark at the maximum reduction rate, ignored here) and is zero afterwards because there is no legal basis. Share 1 in 2026-2030, 0 from 2031. Variants: Commission proposal of July 2026 (declining to zero until 2040) and the phase-out of Directive 2023/959 (0.975 in 2026 to 0 in 2034)"
+
+[series.price_el]
+file = "price_el.csv"
+unit = "EUR/MWh"
+price_base_year = 2026
+source = "Energistyrelsen AF26, electricity price data set (2026-11-03), spot price East Denmark (DK2), DKK/MWh in 2026 prices for 2030, 2035 and 2050 (570, 540, 460; RAMSES model results, rounded to 10, described as highly uncertain); converted at the ECB rate of 2026-11-16; scripts/03_process_af26.jl"
+retrieved = "2026-11-17"
+basis = "source"
+note = "expected path (mean path of the process): linear between the AF26 years, the 2030 level (76.3 EUR/MWh) before 2030 and the 2050 level (61.5) after 2050. The mean path before 2030 is an assumption; today's price enters as the starting deviation of the simulation (calendar 2026 to date about 127 EUR/MWh; the starting state uses the last 12 months, 118.5 EUR/MWh). Spot price, not weighted by the plant's output profile."
+
+[series.tax_co2]
+file = "tax_co2.csv"
+unit = "EUR/tCO2"
+price_base_year = 2026
+source = "Lov om afgift af CO2e-emissioner fra kvoteomfattede sektorer (retsinformation.dk, id 244001), section 2, converted by scripts/04_process_co2_tax.jl"
+retrieved = "2026-11-24"
+basis = "source"
+note = "national tax top-up for quota-covered plants (municipal waste incineration above 20 MW is covered), in addition to the ETS price: 154.9 DKK/t in 2026, 223.7 in 2027, rising to 430 DKK/t from 2030 (rates 71.2, 128.1, 185.0, 241.9, 298.9, 355.8 in 2015 level times the index 860.3/711.6 = 1.209; held constant in real terms after 2026). About 57.5 EUR/t from 2030. Regime assumption: the plant is quota-covered (ETS-type regime); the standard waste CO2 tax (860.3 DKK/t in 2026) would about double it"
+
+[series.real_riskfree]
+file = "real_riskfree.csv"
+unit = "1/year"
+source = "ECB AAA euro area yield curve of 2026-11-16 (Svensson, continuous compounding) and ECB SPF long-term HICP expectation 2026-Q4 (2.02%); scripts/00_download_data.jl, 01_process_rates.jl"
+retrieved = "2026-11-17"
+basis = "derived"
+note = "indexed by investment year t: the average forward rate over the project's 23 years (3 build years and 20 operating years) [t, t+23] minus long-term inflation, annual compounding (a setting). Discount rate = this + finance.risk_premium. 1.73% in 2026 to 1.83% in 2032."
+
+[series.hicp_ea]
+file = "hicp_ea.csv"
+unit = "index (base year = 1)"
+source = "ECB / Eurostat HICP overall index, euro area, annual average of the monthly index (2015=100), complete years to 2025"
+retrieved = "2026-11-17"
+basis = "source"
+note = "from 2026 the index grows with the ECB SPF long-term expectation (2.02%): the ICP dataset was discontinued in February 2026 and no 2026 observations were available. Rescaled so that 2026 = 1."

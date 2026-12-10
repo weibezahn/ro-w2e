@@ -1,0 +1,24 @@
+# Waste volume of the case plant, for the gate fee metric (scripts/30_export_paper_gatefee.jl). Not an input of the valuation.
+# Source: Amager Resource Center, annual report 2022, p. 8 (data/raw/plant/arc_annual_report_2022.pdf, retrieved 2026-11-26):
+#   "Energiomsaetning 533.000 tons affald til el og varme" (waste incinerated in 2022; 535,000 t in 2021), 531,000 t received for incineration,
+#   electricity sales 276 GWh, district heat sales 1,163 GWh. Of the 531,000 t about 130,000 t were biomass waste, about 83,000 t imported waste
+#   and about 18,000 t national waste from other municipalities. The plant is owned by the municipalities of Dragoer, Frederiksberg, Hvidovre,
+#   Copenhagen and Taarnby.
+waste_tonnes_2022 = 533000.0
+electricity_sales_GWh_2022 = 276.0
+heat_sales_GWh_2022 = 1163.0
+imported_waste_tonnes_2022 = 83000.0
+# waste per TJ of energy output (electricity + heat), constant in the projection: tonnes of waste scale with the energy output of the plant model
+waste_tonnes_per_TJ = 100.7998   # 2024 ratio, = 610000 / ((298 + 1383) * 1000 * 0.0036)
+retrieved = "2026-11-26"
+
+# Annual report 2024 (retrieved 2026-11-26): 2024: waste burned 610,000 t (524,000 t residual waste and 86,000 t biomass waste), +3% on 2023
+# (590,000 t); heat sales 1,383 GWh, electricity production 354 GWh of which 298 GWh sold, energy production 1,737 GWh (annual report 2024, p. 13).
+# Tariffs of the plant: B tariff (DKK per tonne of waste) 514 in 2024, 498 in 2023, 487 in 2022, 471 in 2021 and 2020, 466 in 2019 (annual reports 2023 and 2024); A tariff 33 DKK per inhabitant in 2024.
+# Since 2025 the waste company (ARC WtE A/S) competes for Danish and foreign residual waste (annual report 2024, p. 5).
+# The model is sized on the 2024 sales; the waste per TJ above is the 2024 ratio.
+waste_tonnes_2024 = 610000.0
+electricity_sales_GWh_2024 = 298.0
+heat_sales_GWh_2024 = 1383.0
+tariff_B_DKK_per_tonne_2024 = 514.0
+tariff_B_DKK_per_tonne_2023 = 498.0

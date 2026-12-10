@@ -1,0 +1,71 @@
+group,variant,options,risk_neutral_skipped
+reference,reference,NamedTuple(),false
+process,ETS volatility 0.25,NamedTuple(),false
+process,ETS volatility 0.46 (all EEX years 2012-2026),NamedTuple(),false
+process,removal-price volatility 0.10,NamedTuple(),false
+process,removal-price volatility 0.50,NamedTuple(),false
+process,removal-price drift +2% a year,NamedTuple(),false
+markets,removal-unit price -30%,NamedTuple(),false
+markets,removal-unit price +30%,NamedTuple(),false
+process,all factors mean-reverting (kappa 0.3),NamedTuple(),false
+process,electricity mean-reverting (kappa 0.94),NamedTuple(),false
+correlation,ETS-removal correlation 0.3,NamedTuple(),false
+correlation,ETS-removal correlation 0.6,NamedTuple(),false
+correlation,ETS-electricity correlation 0.0,NamedTuple(),false
+correlation,ETS-electricity correlation 0.22 (without 2021-2023),NamedTuple(),false
+removal rule,"price locked for all years: full price for six years, then 50%",NamedTuple(),false
+removal rule,after the 10-year contract 75% of the spot price (lower quality of later units),NamedTuple(),false
+removal rule,after the 10-year contract 50% of the spot price,NamedTuple(),false
+removal rule,contract of 15 years at the decision-year price (CCS fund length),NamedTuple(),false
+removal rule,contract of 5 years at the decision-year price,NamedTuple(),false
+plant operation,operating life 25 years (technical lifetime in the Danish Energy Agency datasheets),NamedTuple(),false
+plant operation,operating life 15 years (early retirement of the host plant),NamedTuple(),false
+plant operation,construction 2 years,NamedTuple(),false
+discounting,risk premium 3.2%: implied market premium of January 2026 (4.2%) instead of the historical premium,NamedTuple(),false
+discounting,risk premium: asset beta of the listed capture technology firms (1.29) with the base-case build-up,NamedTuple(),false
+discounting,"risk premium 4.9%: add-ons of one point each for illiquidity and construction on debt and equity, 60% debt",NamedTuple(),false
+discounting,"risk premium: historical market premium, capture-firm beta and add-ons, 60% debt",NamedTuple(),false
+discounting,risk premium - 2 points,NamedTuple(),false
+discounting,risk premium + 2 points,NamedTuple(),false
+discounting,public discount rate + 2 points,"(methods = (:risk_neutral,), public_premium = 0.02)",false
+free allowances,free allowances: Directive 2023/959 phase-out to 2034,NamedTuple(),false
+free allowances,free allowances: Commission proposal (declining 2030-2040),NamedTuple(),false
+free allowances,no free allowances,NamedTuple(),false
+waste composition,fossil share of the waste +10 points,NamedTuple(),false
+waste composition,fossil share of the waste -10 points,NamedTuple(),false
+waste composition,biogenic emission factor 86.18 (energy-balance sheet),NamedTuple(),false
+waste composition,emission factors 94.44 / 107.6 t/TJ,NamedTuple(),false
+plant operation,utilisation rising to 99% by 2030,NamedTuple(),false
+plant operation,"utilisation: 91.3% (8,000 full-load hours)",NamedTuple(),false
+plant operation,capture rate rising to 95% by 2030,NamedTuple(),false
+plant operation,"capacity as annual averages of the 2024 sales (34.0 MW el, 157.9 MW th)",NamedTuple(),false
+plant operation,"larger plant: capacity 10% above the 2024 sales (41.6 MW el, 192.9 MW th)",NamedTuple(),false
+plant operation,"no heat pump, capture energy 12.2 MW el, 26.3 MW th",NamedTuple(),false
+plant operation,no heat pump: 33.0 MW of heat lost (DEA capture datasheet only),NamedTuple(),false
+plant operation,capture rate: flat 90%,NamedTuple(),false
+plant operation,capture rate: 85%,NamedTuple(),false
+markets,heat price 50% of the electricity price,NamedTuple(),false
+markets,heat price 80% of the electricity price,NamedTuple(),false
+costs,contingency 15% (lower end of the NETL range),NamedTuple(),false
+costs,contingency 30% (upper end of the NETL range),NamedTuple(),false
+costs,contingency 40% (Klemetsrud-type overrun),NamedTuple(),false
+costs,storage at a hub of 3 Mt/y (offshore datasheet 451.3b),NamedTuple(),false
+costs,"storage at a hub of 1 Mt/y (offshore datasheet 451.3a, slow ramp-up)",NamedTuple(),false
+costs,route Havnsø: ship 155 km and onshore storage 3 Mt/y (datasheet 451.1b),NamedTuple(),false
+costs,route Havnsø: onshore pipeline 100 km (datasheet 421) and onshore storage 3 Mt/y,NamedTuple(),false
+costs,"route Northern Lights: ship 900 km, storage cost as at Nini West",NamedTuple(),false
+costs,"shared ship: share of a fully used 10,000 t ship (datasheet 423, 14.0 EUR/t in 2020 money)",NamedTuple(),false
+costs,"ship transport 500 DKK/t (small ship, C4)",NamedTuple(),false
+costs,"ship transport 300 DKK/t (12,500 m3 ship, C4; 45 EUR/t)",NamedTuple(),false
+costs,heat pump CAPEX +50%,NamedTuple(),false
+costs,learning 1% (Stenström) instead of DEA-implied,NamedTuple(),false
+costs,no CAPEX learning,NamedTuple(),false
+costs,CAPEX +20%,NamedTuple(),false
+window,decision window 6 years,"(ndates = 6,)",false
+window,decision window 8 years,"(ndates = 8,)",false
+market proxy,market proxy: ETS only,"(methods = (:risk_neutral,), weights = [1.0, 0.0, 0.0])",false
+market proxy,market proxy: ETS and removal units,"(methods = (:risk_neutral,), weights = [1.0, 1.0, 0.0])",false
+numerics,basis degree 1,"(degree = 1,)",false
+numerics,basis degree 3,"(degree = 3,)",false
+numerics,three times as many paths,"(n_scale = 3,)",false
+process,electricity fit excl. 2021-2023,NamedTuple(),false

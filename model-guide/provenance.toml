@@ -1,0 +1,12 @@
+params_hash = "3dbc3577458cf530be277ed288c2460602f6e15960505454009c5dcbb2022474"
+tables = ["lsmc_curve", "lsmc_scatter", "npv_curve", "params", "paths"]
+git_commit = "none"
+created = "2026-12-10T19:45:50.622"
+params_file = "base.toml"
+git_dirty = false
+package_version = "0.1.0"
+julia_version = "1.13.1"
+
+[extra]
+note = "illustration data for the model guide, base parameter set"
+script = "40_methodology_data.jl"

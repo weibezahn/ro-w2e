@@ -1,0 +1,3 @@
+Electricity: AF26 spot DK2 [570.0, 540.0, 460.0] DKK/MWh (2030, 2035, 2050; 2026 prices), linear between, flat before 2030 and after 2050.
+ETS: Finansministeriet ETS1 via AF26, DKK/t 2026 prices 2026-2050; 2051-2062 at the 2040-2050 growth rate of 5.04% a year.
+DKK per EUR 7.4752 (2026-11-16, ECB reference rate).

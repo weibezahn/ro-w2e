@@ -1,0 +1,20 @@
+params_hash = "3dbc3577458cf530be277ed288c2460602f6e15960505454009c5dcbb2022474"
+tables = ["archetypes", "baseline", "channels", "findings", "sized", "sizing", "stacking"]
+git_commit = "none"
+created = "2026-12-10T19:42:39.227"
+params_file = "base.toml"
+git_dirty = false
+package_version = "0.1.0"
+julia_version = "1.13.1"
+
+[extra]
+basis_degree = 2
+n_paths_train = 30000
+n_paths_eval = 60000
+parameter_set = "base"
+size_exponent = 0.5632603719565152
+ndates = 10
+gj_per_tonne = 11.0
+script = "archetypes"
+seed = 20241
+power_loss_per_heat = 0.1466666666666667

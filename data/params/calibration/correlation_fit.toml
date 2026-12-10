@@ -1,0 +1,8 @@
+# Correlation of monthly shocks of the ETS price and the electricity price (scripts/17_estimate_correlation.jl)
+corr_ets_el = 0.06696087962990686
+se = 0.09669308502410451
+n = 107
+sample_from = "2018-01-01"
+corr_2012_2026 = 0.08301078110196493
+corr_excl_2021_2023 = 0.21523648374344242
+corr_2012_2017 = 0.09031309660241521

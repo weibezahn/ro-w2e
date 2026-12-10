@@ -1,0 +1,4 @@
+method,immediate_npv_eur,option_value_eur,option_stderr_eur,value_of_waiting_eur,p_invest_total,expected_year_censored,note
+"Constant-rate method (one risk-adjusted rate, real-world paths)",2.0290556892794043e7,2.4081137561825672e8,1.1316351868388068e6,2.2052081872546268e8,0.5936600000000001,2034.54005,discount rate = risk-free + premium
+Calibrated risk-neutral (value and Q-frequencies),2.0290556915772364e7,2.3540377486891195e8,1.2465409738148553e6,2.151132179531396e8,0.43361000000000005,2034.64502,"risk-free discounting; frequencies are risk-neutral, not forecasts"
+Calibrated risk-neutral rule on real-world paths,2.0290556915772364e7,,,,0.59541,2034.02023,"same rule, real-world timing frequencies; no value (a Q-value needs Q-paths)"

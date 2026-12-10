@@ -1,0 +1,17 @@
+params_hash = "3dbc3577458cf530be277ed288c2460602f6e15960505454009c5dcbb2022474"
+tables = ["metrics", "variants"]
+git_commit = "none"
+created = "2026-12-10T17:34:44.843"
+params_file = "base.toml"
+git_dirty = false
+package_version = "0.1.0"
+julia_version = "1.13.1"
+
+[extra]
+n_paths_eval = 40000
+parameter_set = "base"
+ndates = 10
+script = "robustness"
+seed = 20241
+basis_degree = 2
+n_paths_train = 20000

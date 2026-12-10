@@ -1,0 +1,12 @@
+# OU fit of log real electricity price, monthly, deseasonalised, full sample 2010-2026 (scripts/15_calibrate_electricity.jl)
+kappa = 0.9384368271158148
+theta_log = 4.183924871153557
+sigma = 0.7771841310837063
+se_kappa = 0.37910354818725045
+se_sigma = 0.04065705116293851
+n = 202
+# current state: log of (hours-weighted mean real price of the last 12 months / expected price of the first model year)
+y0 = 0.44117501036861534
+trailing_mean_price = 118.53644860260682
+reference_price = 76.2521404109589
+last_month = "2026-11-01"

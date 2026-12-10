@@ -1,0 +1,73 @@
+method,gap_share,scenario,reachable,scale,effect_eur,gap_eur
+constant-rate,0.5,"NECCS-type premium (biogenic, 8 y)",true,1.290093141142279,1.1111355799136665e8,2.2222711593649098e8
+constant-rate,0.5,"premium on all tonnes, 15 y",true,0.4680149727500975,1.1111355787945768e8,2.2222711593649098e8
+constant-rate,0.5,"CCS-fund-type call (all tonnes, 15 y; 30% chance)",true,1.5600499105639756,1.1111355797895688e8,2.2222711593649098e8
+constant-rate,0.5,"capital grant, permanent",true,0.7992964158765972,1.1111355798227465e8,2.2222711593649098e8
+constant-rate,0.5,Innovation-Fund-type grant call (25% chance),true,3.1971856641272707,1.1111355800385249e8,2.2222711593649098e8
+constant-rate,0.5,state T&S network from year 4,true,1.978931893594563,1.1111355792355663e8,2.2222711593649098e8
+constant-rate,0.5,"removal-unit offtake guarantee (floor, 10 y)",true,1.8533108760602772,1.1111355795263514e8,2.2222711593649098e8
+constant-rate,0.5,"removal-unit contract for difference (two-sided, 10 y)",true,2.1170194381847978,1.1111355794483528e8,2.2222711593649098e8
+constant-rate,0.5,"ETS carbon contract, one-sided (15 y)",true,1.3754118899814785,1.1111355796979776e8,2.2222711593649098e8
+constant-rate,0.5,"ETS carbon contract, two-sided (15 y)",true,1.8974927300587296,1.1111355785184902e8,2.2222711593649098e8
+constant-rate,0.5,package: grant call + biogenic premium,true,1.4845618507824838,1.1111355794263381e8,2.2222711593649098e8
+constant-rate,0.5,package: state T&S network + premium,true,1.0304967272095382,1.1111355799350287e8,2.2222711593649098e8
+constant-rate,1.0,"NECCS-type premium (biogenic, 8 y)",true,2.580186282284558,2.222271159827334e8,2.2222711593649098e8
+constant-rate,1.0,"premium on all tonnes, 15 y",true,0.9360299459658563,2.222271158694702e8,2.2222711593649098e8
+constant-rate,1.0,"CCS-fund-type call (all tonnes, 15 y; 30% chance)",true,3.120099821127951,2.2222711595791396e8,2.2222711593649098e8
+constant-rate,1.0,"capital grant, permanent",true,1.598592831287533,2.2222711589981577e8,2.2222711593649098e8
+constant-rate,1.0,Innovation-Fund-type grant call (25% chance),false,NaN,NaN,2.2222711593649098e8
+constant-rate,1.0,state T&S network from year 4,true,3.957863787189126,2.2222711584711322e8,2.2222711593649098e8
+constant-rate,1.0,"removal-unit offtake guarantee (floor, 10 y)",true,2.5204441165551543,2.222271160604308e8,2.2222711593649098e8
+constant-rate,1.0,"removal-unit contract for difference (two-sided, 10 y)",true,2.6543388767167926,2.222271159614682e8,2.2222711593649098e8
+constant-rate,1.0,"ETS carbon contract, one-sided (15 y)",true,2.082961014471948,2.2222711588684168e8,2.2222711593649098e8
+constant-rate,1.0,"ETS carbon contract, two-sided (15 y)",true,2.4610401717945933,2.2222711603229424e8,2.2222711593649098e8
+constant-rate,1.0,package: grant call + biogenic premium,true,2.9691237015649676,2.222271158852677e8,2.2222711593649098e8
+constant-rate,1.0,package: state T&S network + premium,true,2.0609934544190764,2.2222711598700577e8,2.2222711593649098e8
+constant-rate,1.5,"NECCS-type premium (biogenic, 8 y)",true,3.870279422029853,3.3334067385378015e8,2.2222711593649098e8
+constant-rate,1.5,"premium on all tonnes, 15 y",true,1.4040449191816151,3.3334067385948265e8,2.2222711593649098e8
+constant-rate,1.5,"CCS-fund-type call (all tonnes, 15 y; 30% chance)",true,4.680149732157588,3.3334067397003746e8,2.2222711593649098e8
+constant-rate,1.5,"capital grant, permanent",true,2.39788924716413,3.3334067388209033e8,2.2222711593649098e8
+constant-rate,1.5,Innovation-Fund-type grant call (25% chance),false,NaN,NaN,2.2222711593649098e8
+constant-rate,1.5,state T&S network from year 4,true,5.936795683577657,3.333406739275464e8,2.2222711593649098e8
+constant-rate,1.5,"removal-unit offtake guarantee (floor, 10 y)",true,3.113662709482014,3.333406737780125e8,2.2222711593649098e8
+constant-rate,1.5,"removal-unit contract for difference (two-sided, 10 y)",true,3.1916583152487874,3.3334067397810125e8,2.2222711593649098e8
+constant-rate,1.5,"ETS carbon contract, one-sided (15 y)",true,2.7256707856431603,3.3334067382837915e8,2.2222711593649098e8
+constant-rate,1.5,"ETS carbon contract, two-sided (15 y)",true,3.024587611667812,3.333406738454853e8,2.2222711593649098e8
+constant-rate,1.5,package: grant call + biogenic premium,true,4.453685553744435,3.3334067393246007e8,2.2222711593649098e8
+constant-rate,1.5,package: state T&S network + premium,true,3.091490180231631,3.3334067382987845e8,2.2222711593649098e8
+calibrated risk-neutral,0.5,"NECCS-type premium (biogenic, 8 y)",true,0.9502520789392292,1.0830715977481891e8,2.166143195867576e8
+calibrated risk-neutral,0.5,"premium on all tonnes, 15 y",true,0.3029005699791014,1.0830715964216693e8,2.166143195867576e8
+calibrated risk-neutral,0.5,"CCS-fund-type call (all tonnes, 15 y; 30% chance)",true,1.0096685676835477,1.0830715975872035e8,2.166143195867576e8
+calibrated risk-neutral,0.5,"capital grant, permanent",true,0.7467271299101412,1.0830715976007362e8,2.166143195867576e8
+calibrated risk-neutral,0.5,Innovation-Fund-type grant call (25% chance),true,2.98690852150321,1.0830715982761432e8,2.166143195867576e8
+calibrated risk-neutral,0.5,state T&S network from year 4,true,1.175195733550936,1.0830715977316132e8,2.166143195867576e8
+calibrated risk-neutral,0.5,"removal-unit offtake guarantee (floor, 10 y)",true,1.4560980438254774,1.0830715977681221e8,2.166143195867576e8
+calibrated risk-neutral,0.5,"removal-unit contract for difference (two-sided, 10 y)",true,1.724342045839876,1.0830715987827884e8,2.166143195867576e8
+calibrated risk-neutral,0.5,"ETS carbon contract, one-sided (15 y)",true,0.9290275503881276,1.0830715985278569e8,2.166143195867576e8
+calibrated risk-neutral,0.5,"ETS carbon contract, two-sided (15 y)",true,1.3171310783363879,1.0830715976454712e8,2.166143195867576e8
+calibrated risk-neutral,0.5,package: grant call + biogenic premium,true,1.1701276474632323,1.0830715975542454e8,2.166143195867576e8
+calibrated risk-neutral,0.5,package: state T&S network + premium,true,0.6746120280586183,1.0830715972331856e8,2.166143195867576e8
+calibrated risk-neutral,1.0,"NECCS-type premium (biogenic, 8 y)",true,1.9005041578784585,2.1661431954963768e8,2.166143195867576e8
+calibrated risk-neutral,1.0,"premium on all tonnes, 15 y",true,0.6058011404238641,2.1661431945083874e8,2.166143195867576e8
+calibrated risk-neutral,1.0,"CCS-fund-type call (all tonnes, 15 y; 30% chance)",true,2.0193371353670955,2.1661431951744068e8,2.166143195867576e8
+calibrated risk-neutral,1.0,"capital grant, permanent",true,1.4934542602859437,2.1661431958768797e8,2.166143195867576e8
+calibrated risk-neutral,1.0,Innovation-Fund-type grant call (25% chance),false,NaN,NaN,2.166143195867576e8
+calibrated risk-neutral,1.0,state T&S network from year 4,true,2.350391467101872,2.166143195463227e8,2.166143195867576e8
+calibrated risk-neutral,1.0,"removal-unit offtake guarantee (floor, 10 y)",true,1.960917511023581,2.166143194749502e8,2.166143195867576e8
+calibrated risk-neutral,1.0,"removal-unit contract for difference (two-sided, 10 y)",true,2.1044442085549235,2.1661431945972216e8,2.166143195867576e8
+calibrated risk-neutral,1.0,"ETS carbon contract, one-sided (15 y)",true,1.4072417900897563,2.166143196264193e8,2.166143195867576e8
+calibrated risk-neutral,1.0,"ETS carbon contract, two-sided (15 y)",true,1.6850486774928868,2.1661431958302325e8,2.166143195867576e8
+calibrated risk-neutral,1.0,package: grant call + biogenic premium,true,2.3402552949264646,2.1661431951084906e8,2.166143195867576e8
+calibrated risk-neutral,1.0,package: state T&S network + premium,true,1.349224056582898,2.166143195213977e8,2.166143195867576e8
+calibrated risk-neutral,1.5,"NECCS-type premium (biogenic, 8 y)",true,2.8507562382146716,3.2492147948368096e8,2.166143195867576e8
+calibrated risk-neutral,1.5,"premium on all tonnes, 15 y",true,0.9087017108686268,3.249214792595106e8,2.166143195867576e8
+calibrated risk-neutral,1.5,"CCS-fund-type call (all tonnes, 15 y; 30% chance)",true,3.0290057035163045,3.2492147932611245e8,2.166143195867576e8
+calibrated risk-neutral,1.5,"capital grant, permanent",true,2.240181390816967,3.2492147943781585e8,2.166143195867576e8
+calibrated risk-neutral,1.5,Innovation-Fund-type grant call (25% chance),false,NaN,NaN,2.166143195867576e8
+calibrated risk-neutral,1.5,state T&S network from year 4,true,3.525587202049792,3.2492147944823134e8,2.166143195867576e8
+calibrated risk-neutral,1.5,"removal-unit offtake guarantee (floor, 10 y)",true,2.397855463437736,3.2492147924929017e8,2.166143195867576e8
+calibrated risk-neutral,1.5,"removal-unit contract for difference (two-sided, 10 y)",true,2.4845463717356324,3.2492147917385197e8,2.166143195867576e8
+calibrated risk-neutral,1.5,"ETS carbon contract, one-sided (15 y)",true,1.8359176185913384,3.249214793140658e8,2.166143195867576e8
+calibrated risk-neutral,1.5,"ETS carbon contract, two-sided (15 y)",true,2.052966277115047,3.2492147953858024e8,2.166143195867576e8
+calibrated risk-neutral,1.5,package: grant call + biogenic premium,true,3.5103829437866807,3.249214793955785e8,2.166143195867576e8
+calibrated risk-neutral,1.5,package: state T&S network + premium,true,2.023836084641516,3.2492147924471617e8,2.166143195867576e8

@@ -1,0 +1,10 @@
+# Removal-unit price (CORCX index) from six observations, scripts/18_estimate_removal_price.jl
+sigma = 0.21781945836323546
+se_sigma = 0.06888056071320359
+n_changes = 5
+years = 1.0
+drift = 0.15646391859941566
+se_drift = 0.21781945836323546
+t_drift = 0.7183192896315839
+monthly_pairs = 3
+critical_correlation = 0.9969172348471047

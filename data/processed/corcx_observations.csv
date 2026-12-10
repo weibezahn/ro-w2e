@@ -1,0 +1,7 @@
+month_index,date,corcx_eur_per_t,provenance
+0,2025-12,135.09,"implied by the +16.94% year-to-date change on the Puro.earth page (157.97 / 1.1694), Oct 2026"
+6,2026-04,139.03,"implied by the +13.62% six-month change on the Puro.earth page (157.97 / 1.1362)"
+9,2026-07,138.3,"read from the chart puro_corcx_index_chart_2026-10.png (CORCX, dashed line)"
+10,2026-08,150.5,"read from the chart puro_corcx_index_chart_2026-10.png"
+11,2026-09,134.27,"Puro.earth / Nasdaq page; chart"
+12,2026-10,157.97,"Puro.earth / Nasdaq page, October 2026"

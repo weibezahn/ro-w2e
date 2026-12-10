@@ -1,0 +1,72 @@
+# Stacking rules for a 20% capex grant on pure spot sales of removal units (grant share 0.2): each rule with mandatory and voluntary
+# participation, plus the baseline without support.
+# Format: see the header of src/scenarios.jl.
+
+[[scenario]]
+label = "baseline (spot)"
+channel = "none"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+
+[[scenario]]
+label = "grant 20% / full stacking / mandatory"
+channel = "stacking"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+stacking = { type = "FullStacking" }
+participation = "mandatory"
+policy = [{ type = "CapexGrant", share = 0.2 }]
+
+[[scenario]]
+label = "grant 20% / full stacking / voluntary"
+channel = "stacking"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+stacking = { type = "FullStacking" }
+participation = "voluntary"
+policy = [{ type = "CapexGrant", share = 0.2 }]
+
+[[scenario]]
+label = "grant 20% / proportional / mandatory"
+channel = "stacking"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+stacking = { type = "ProportionalAttribution" }
+participation = "mandatory"
+policy = [{ type = "CapexGrant", share = 0.2 }]
+
+[[scenario]]
+label = "grant 20% / proportional / voluntary"
+channel = "stacking"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+stacking = { type = "ProportionalAttribution" }
+participation = "voluntary"
+policy = [{ type = "CapexGrant", share = 0.2 }]
+
+[[scenario]]
+label = "grant 20% / clawback 90% / mandatory"
+channel = "stacking"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+stacking = { type = "Clawback", share = 0.9 }
+participation = "mandatory"
+policy = [{ type = "CapexGrant", share = 0.2 }]
+
+[[scenario]]
+label = "grant 20% / clawback 90% / voluntary"
+channel = "stacking"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+stacking = { type = "Clawback", share = 0.9 }
+participation = "voluntary"
+policy = [{ type = "CapexGrant", share = 0.2 }]
+
+[[scenario]]
+label = "grant 20% / exclusion / mandatory"
+channel = "stacking"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+stacking = { type = "Exclusion" }
+participation = "mandatory"
+policy = [{ type = "CapexGrant", share = 0.2 }]
+
+[[scenario]]
+label = "grant 20% / exclusion / voluntary"
+channel = "stacking"
+removal = { type = "OfftakeSpot", share = 0.0, years = 10 }
+stacking = { type = "Exclusion" }
+participation = "voluntary"
+policy = [{ type = "CapexGrant", share = 0.2 }]

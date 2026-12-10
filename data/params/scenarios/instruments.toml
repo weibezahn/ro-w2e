@@ -1,0 +1,78 @@
+# The instrument set of the base parameter set (first decision year 2026): the capex-grant window covers the first three decision years (2026-28).
+# Instrument comparison: price-lock rule, full stacking, mandatory participation (used by scripts/22_equal_cost.jl and later experiments).
+# Amounts in real EUR of the parameter set base year; years are calendar years.
+# Format: see the header of src/scenarios.jl.
+
+[[scenario]]
+label = "baseline"
+channel = "none"
+
+[[scenario]]
+label = "capex grant 20%"
+channel = "level"
+[[scenario.policy]]
+type = "CapexGrant"
+share = 0.2
+
+[[scenario]]
+label = "fixed premium 50 EUR/t"
+channel = "level"
+[[scenario.policy]]
+type = "FixedPremium"
+rate = 50.0
+duration = 10
+tonnes = "biogenic"
+
+[[scenario]]
+label = "symmetric ETS CCfD (K=150)"
+channel = "volatility"
+[[scenario.policy]]
+type = "CCfD"
+reference = "ets"
+strike = 150.0
+duration = 10
+tonnes = "fossil"
+
+[[scenario]]
+label = "one-sided ETS CCfD (K=150)"
+channel = "volatility"
+[[scenario.policy]]
+type = "CCfD"
+reference = "ets"
+strike = 150.0
+duration = 10
+symmetric = false
+tonnes = "fossil"
+
+[[scenario]]
+label = "removal price floor 160"
+channel = "volatility"
+[[scenario.policy]]
+type = "PriceFloor"
+floor = 160.0
+duration = 10
+
+[[scenario]]
+label = "T&S cost -15 EUR/t from 2028"
+channel = "level"
+[[scenario.policy]]
+type = "TSCostReduction"
+delta = 15.0
+from_year = 2028
+public_cost_per_tonne = 8.0
+
+[[scenario]]
+label = "capex grant 30%, window 2026-28"
+channel = "window"
+[[scenario.policy]]
+type = "SupportWindow"
+t_open = 2026
+t_close = 2028
+inner = { type = "CapexGrant", share = 0.3 }
+
+[[scenario]]
+label = "capex grant 30%, permanent"
+channel = "level"
+[[scenario.policy]]
+type = "CapexGrant"
+share = 0.3

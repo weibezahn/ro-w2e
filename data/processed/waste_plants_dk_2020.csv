@@ -1,0 +1,43 @@
+plant,furnace_line,commissioning_year,approved_capacity_plant_t_per_yr,technical_capacity_t_per_h,heat_efficiency_pct,electrical_efficiency_pct,flue_gas_condensation,heat_pump,non_municipal
+AffaldVarme Aarhus,4,2004,250000,16,90,15,Ja,Nej,no
+AffaldVarme Aarhus,1,1979,250000,7.6,76,13,Ja,Nej,no
+AffaldVarme Aarhus,2,1979,250000,7.6,72,13,Ja,Nej,no
+I/S REFA,3,2000,149000,12.5,78,19,Ja,0,no
+I/S REFA,2,1983,149000,4.6,98,-2,Ja,0,no
+ARGO,6,2013,350000,25,71,18,Ja,Nej,no
+ARGO,5,1999,350000,20,75,15,Nej,Nej,no
+AVV,2,1986,90000,4,114,-3,Ja,Nej,no
+AVV,3,1998,90000,7,85,19,Ja,Nej,no
+BOFA,1,1991,24090,2.5,91,-3,nej,Nej,no
+Energnist Esbjerg,1,2003,205000,26,98,13,Ja,Nej,no
+Energnist Kolding,1,1994,160000,10,64,19,Nej,Nej,no
+Energnist Kolding,2,2007,160000,14,99,-2,Nej,Nej,no
+Fjernvarme Fyn,3,2000,289000,19,105,16,Ja,Ja,no
+Fjernvarme Fyn,1,1996,289000,8,103,13,Ja,Ja,no
+Fjernvarme Fyn,2,1996,289000,9,102,13,Ja,Ja,no
+Fjernvarme Horsens,1,1992,100000,5,74,16,Ja,0,yes
+Fjernvarme Horsens,2,1992,100000,5,74,16,Ja,0,yes
+Frederikshavn Affaldskraftvarmevaerk,1,1994,42000,5,80,14,Nej,Nej,no
+Hammel Fjernvarme,2,2002,34000,4.3,110,-4,Ja,0,yes
+Amager Ressourcecenter,1,2017,560000,35,77,15,Ja,Ja,no
+Amager Ressourcecenter,2,2017,560000,35,77,15,Ja,Ja,no
+Kraftvarmevaerk Thisted,1,1978,55000,3,83,14,Ja,0,yes
+Kraftvarmevaerk Thisted,2,1991,55000,6.3,84,13,Ja,0,yes
+I/S Norfors,5,2016,152000,10,73,18,Ja,Ja,no
+I/S Norfors,4,1999,152000,10,75,14,nej,Nej,no
+I/S Reno Nord,3,1991,270000,10,85,11,Nej,Nej,no
+I/S Reno Nord,4,2005,270000,22.5,70,18,Ja,Faerdig 2022,no
+I/S Reno Syd,1,1984,70000,4.5,95,-3,Ja,Nej,no
+I/S Reno Syd,2,1993,70000,5.5,95,15,Ja,Nej,no
+I/S Vestforbraending,6,2004,600000,42.3,73,18,Ja,Under etablering,no
+I/S Vestforbraending,5,1998,600000,36.6,80,15,Ja,Ja,no
+MEC Bioheat & Power,1,1993,185000,12,72,18,Ja,Nej,no
+MEC Bioheat & Power,2,1993,185000,12,72,18,Ja,Nej,no
+AffaldPlus Naestved,2,1995,159432,4.5,64,19,Nej,Nej,no
+AffaldPlus Naestved,3,1995,159432,4.5,64,19,Nej,Nej,no
+AffaldPlus Naestved,4,2005,159432,9.2,67,18,Ja,Ja,no
+AffaldPlus Slagelse,1,1990,87000,6,73,17,Nej,Nej,no
+Svendborg Kraftvarme,1,1999,54000,6,71,15,Nej,Nej,no
+Soenderborg Kraftvarme,1,1996,67000,8,86,14,Ja,0,yes
+Aars Fjernvarme,1,1986,60000,3.5,105,-2,0,0,yes
+Aars Fjernvarme,2,1995,60000,5,89,11,0,0,yes

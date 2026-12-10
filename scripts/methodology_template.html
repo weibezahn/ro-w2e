@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model guide - timing of carbon capture investment at a waste-to-energy plant</title>
+<style>
+:root { color-scheme: light; }
+.viz-root {
+  --page: #f9f9f7; --surface-1: #fcfcfb; --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --border: rgba(11,11,11,0.10);
+  --series-1: #4967AA; --series-2: #E66A57; --series-3: #50A192; --pole-neg: #6B1C26; --context: #C9E0F5; --band: rgba(73,103,170,0.16);
+  --on-fill: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface-1: #1a1a19; --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --border: rgba(255,255,255,0.10);
+    --series-1: #6793D6; --series-2: #E66A57; --series-3: #50A192; --pole-neg: #E66A57; --context: #3A4A6B; --band: rgba(103,147,214,0.24);
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--page); color: var(--text-primary); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; padding: 28px 28px 70px; }
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1 { font-size: 26px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 19px; font-weight: 600; margin: 0 0 4px; }
+.lede { color: var(--text-secondary); font-size: 14px; line-height: 1.55; max-width: 820px; margin: 0 0 12px; }
+p { font-size: 14px; line-height: 1.55; color: var(--text-secondary); margin: 6px 0; max-width: 820px; }
+b, strong { color: var(--text-primary); font-weight: 600; }
+.eq { font-family: "Cambria Math", "STIX Two Math", Georgia, serif; font-size: 15px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; margin: 8px 0; color: var(--text-primary); display: inline-block; max-width: 100%; overflow-x: auto; }
+.note { border: 1px solid var(--border); border-left: 3px solid var(--series-2); background: var(--surface-1); border-radius: 8px; padding: 10px 14px; font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin: 12px 0; max-width: 820px; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 6px; font-size: 13px; }
+nav a { color: var(--text-secondary); text-decoration: none; border-bottom: 1px solid var(--border); }
+nav a:hover { color: var(--text-primary); }
+section.step { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 14px; margin-top: 46px; scroll-margin-top: 16px; }
+.num { width: 36px; height: 36px; border-radius: 50%; background: var(--series-1); color: var(--on-fill); font-weight: 600; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+.grid { display: grid; gap: 16px; margin-top: 10px; }
+.c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 860px) { .c2, .c3 { grid-template-columns: minmax(0, 1fr); } section.step { grid-template-columns: minmax(0, 1fr); } }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px 10px; min-width: 0; margin-top: 10px; }
+.grid .card { margin-top: 0; }
+.card h3 { font-size: 14px; font-weight: 600; margin: 0 0 2px; }
+.card .sub { font-size: 12.5px; color: var(--text-secondary); margin: 0 0 6px; line-height: 1.4; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; font-size: 12.5px; color: var(--text-secondary); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; } .legend i.dot { width: 9px; height: 9px; border-radius: 50%; } .legend i.box { width: 12px; height: 12px; border-radius: 3px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { font-family: inherit; fill: var(--text-secondary); font-size: 11.5px; }
+svg text.strong { fill: var(--text-primary); font-weight: 600; } svg text.muted { fill: var(--text-muted); } svg text.onfill { fill: var(--on-fill); font-weight: 600; }
+.pipe { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; margin: 14px 0 6px; }
+.pipe div { flex: 1 1 140px; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--text-secondary); line-height: 1.4; }
+.pipe div b { display: block; font-size: 13px; margin-bottom: 2px; } .pipe div i { font-style: normal; color: var(--series-1); font-weight: 600; margin-right: 4px; }
+table.t { border-collapse: collapse; font-size: 13px; width: 100%; max-width: 820px; margin: 8px 0; }
+table.t th, table.t td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--grid); color: var(--text-secondary); vertical-align: top; }
+table.t th { color: var(--text-muted); font-weight: 500; } table.t td:first-child { color: var(--text-primary); font-weight: 500; white-space: nowrap; }
+table.t td.n, table.t th.n { text-align: right; font-variant-numeric: tabular-nums; }
+.tiles { display: grid; gap: 12px; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 10px 0; }
+@media (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+.tile .l { font-size: 12px; color: var(--text-secondary); margin-bottom: 4px; } .tile .v { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; } .tile .s { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; }
+#tip { position: fixed; pointer-events: none; z-index: 10; opacity: 0; transition: opacity .08s; background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); max-width: 280px; line-height: 1.45; }
+#tip .t { color: var(--text-secondary); margin-bottom: 4px; font-weight: 500; } #tip .r { display: flex; gap: 8px; justify-content: space-between; } #tip .r b { font-variant-numeric: tabular-nums; }
+#tip .k { display: inline-block; width: 12px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+#err { color: #b00020; font-size: 12px; white-space: pre-wrap; }
+footer { margin-top: 50px; font-size: 12px; color: var(--text-muted); }
+.paper { font-size: 12px; color: var(--text-muted); margin: 0 0 6px; }
+details { margin: 12px 0; border-left: 3px solid var(--series-1); padding: 2px 0 2px 14px; max-width: 880px; }
+details summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+.btn { font: inherit; font-size: 12.5px; color: var(--text-secondary); background: var(--surface-1); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 8px; font-size: 12.5px; color: var(--text-secondary); }
+.controls select, .controls input { font: inherit; font-size: 12.5px; background: var(--page); color: var(--text-primary); border: 1px solid var(--border); border-radius: 6px; padding: 3px 6px; }
+table.wide { max-width: none; font-size: 12px; } table.wide td { white-space: normal; } table.wide td.src { min-width: 280px; } table.wide td:first-child { font-weight: 400; color: var(--text-secondary); }
+.note2 { color: var(--text-muted); margin-top: 3px; font-size: 11.5px; }
+.chip { display: inline-block; font-size: 11.5px; border-radius: 10px; padding: 1px 8px; border: 1px solid var(--border); white-space: nowrap; font-weight: 500; color: var(--text-secondary); }
+.st-assumption, .st-source, .st-derived { border-color: var(--series-3); } .st-setting { border-color: var(--axis); }
+.ch { border-color: var(--series-1); font-weight: 400; }
+.cat code.sig { display: block; font-size: 11.5px; background: var(--page); border-radius: 6px; padding: 6px 8px; margin: 4px 0 8px; overflow-x: auto; color: var(--text-primary); }
+.cat p { margin: 5px 0; font-size: 13px; } .cat .fields { font-size: 11.5px; color: var(--text-muted); }
+.rowlabel { font-size: 12.5px; font-weight: 600; color: var(--text-secondary); margin: 16px 0 6px; }
+code { font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="viz-root" id="root"><div class="wrap">
+<h1>Model guide: how the model values the timing of carbon capture investment</h1>
+<p class="lede">A waste-to-energy plant can retrofit carbon capture and storage (CCS) in any year of a 10-year window. The model asks <b>when</b> the plant should invest, and how policy instruments change that timing. Figures use the base parameter set (<code>data/params/base.toml</code>, base year 2026) and the current results.</p>
+<div class="pipe">
+  <div><b><i>1</i>Decision</b>one irreversible investment, annual grid</div>
+  <div><b><i>2</i>Cash flows</b>plant, costs, revenues of one project</div>
+  <div><b><i>3</i>Prices</b>ETS, removal units, electricity: correlated random paths</div>
+  <div><b><i>4</i>Value of investing</b>expected NPV given today's prices</div>
+  <div><b><i>5</i>Option to wait</b>value of the best timing rule</div>
+  <div><b><i>6</i>Policy</b>instruments, removal rules, stacking</div>
+  <div><b><i>7</i>Metrics</b>timing, volume, public cost</div>
+</div>
+<nav><a href="#s1">1 Idea</a><a href="#s2">2 Decision</a><a href="#s3">3 Input data</a><a href="#s4">4 Cash flows</a><a href="#s5">5 Prices</a><a href="#s6">6 Value of investing</a><a href="#s7">7 Option to wait</a><a href="#s8">8 LSMC</a><a href="#s9">9 Policy instruments</a><a href="#s10">10 Removal rules</a><a href="#s11">11 Metrics</a><a href="#s12">12 Checks</a></nav>
+<div style="margin:6px 0"><button class="btn" id="toggle-all" type="button">Collapse theory blocks</button></div>
+
+<section class="step" id="s1"><div class="num">1</div><div>
+<h2>The idea: investing is a timing problem</h2>
+<p>A carbon-capture retrofit costs hundreds of millions of euros, cannot be reversed, and earns revenue from prices nobody can predict (ETS allowances, removal-unit prices, electricity). A plant that can wait should therefore not invest the moment the expected NPV turns positive. By waiting it learns more about prices and about policy; the price of waiting is later cash flows. The model measures that trade-off.</p>
+<div class="eq">Opportunity value F = max over timing rules of E[ NPV at the investment date ]</div>
+<p>F is never below the best of "invest now" and zero. The gap between F and max(NPV, 0) is the <b>value of waiting</b>. Investment is triggered only when NPV exceeds the value of waiting, so the <b>trigger price is above the break-even price</b>. Policy that raises NPV, lowers risk, or sets a deadline changes this trade-off, hence changes <b>when</b> the plant invests, not only <b>whether</b>.</p>
+<details open><summary>Valuation logic and why it matters</summary>
+<p><b>Baseline: risk-neutral valuation, calibrated.</b> Each price factor gets a market price of risk that lowers its expected path to the risk-neutral one; cash flows and the value of waiting are then discounted at the real risk-free rate. The market prices of risk cannot be observed (no liquid removal-unit market), so one scalar λ, scaled per factor by its volatility and its correlation with a market proxy, is chosen so that the NPV of immediate investment equals the NPV from the constant-rate method. The two methods then agree on the no-option value and differ only in how they value waiting. This follows the contingent-claims standard that reviewers expect.</p>
+<p><b>Both valuation methods are used in all experiments.</b> The <b>constant-rate</b> method simulates prices under their real-world (P) distribution and discounts everything at one constant real rate (real risk-free rate plus a risk premium); it is the comparison case.</p>
+<p><b>How the risk-neutral model works.</b> Changing to Q only lowers each factor's expected price path, by <i>e</i><sup>−θ(t)</sup> with θ(t) = π × (time) and π = λ σ ρ. The shape of the randomness (volatility, correlation, mean reversion) is unchanged, so the simulation, the closed-form expectations, the policy code and the regression all work as before, and project cash flows are discounted at the real risk-free rate.</p>
+<p><b>Value under Q, timing under P.</b> The option <i>value</i> is a risk-neutral expectation. Risk-neutral exercise frequencies are not forecasts. To report when the plant would invest in the real world, the exercise rule fitted under Q is applied to real-world paths (the same price has a state shifted by θ in the risk-neutral coordinates). The timing statistics of the paper come from this third row.</p>
+<p><b>Consequence of the constant-rate.</b> The discount rate does not depend on volatility. A policy that reduces revenue volatility therefore works through the <i>shape</i> of the payoff (it flattens the value of investing in the price), not through a lower risk premium. Waiting is discounted at the project rate, which the risk-neutral baseline avoids.</p>
+<p><b>Real money.</b> Everything is in real euros of one base year, so the model needs no nominal price forecast. Nominal sources are converted with a deflator.</p>
+</details>
+<div class="card"><h3>Calibrated risk-neutral valuation against the constant-rate</h3><p class="sub">2026 parameter set, no policy. λ is chosen so that the immediate-decision NPV is identical; the two methods differ only in what waiting is worth. Million EUR, base-year money.</p><div id="f-rn"></div></div>
+<p><b>Three claims the model is built to support:</b> (1) policy acts through a level, a volatility and an availability-window channel; (2) the design of the removal-unit market (enabling offtake, stacking rule) changes timing; (3) instruments differ in public cost per year of acceleration.</p>
+</div></section>
+
+<section class="step" id="s2"><div class="num">2</div><div>
+<h2>The decision</h2>
+<p>The plant invests <b>once</b> and cannot undo it. It may invest in any year τ of the window, or never. Investing in τ means paying CAPEX during the construction lag L, then operating the capture unit for N years. Waiting costs time but lets prices reveal themselves.</p>
+<div class="card"><h3>Timeline of an investment decided in year τ</h3><p class="sub">Cash flows are discounted to τ, then expressed in base-year money.</p><div id="f-timeline"></div></div>
+</div></section>
+
+<section class="step" id="s3"><div class="num">3</div><div>
+<h2>Input data</h2>
+<p>All inputs live in TOML parameter files with value, unit, source, retrieval date and note. The table lists every input of the base parameter set (base year 2026). Prices are converted from their price year to the base year with the euro-area HICP; DKK sources with the ECB reference rate.</p>
+<div class="tiles" id="input-tiles"></div>
+<div class="card"><div class="controls"><label>Group <select id="in-group"></select></label><label>Status <select id="in-status"></select></label><label>Search <input id="in-search" type="search" placeholder="name or source"></label></div>
+<div style="overflow-x:auto"><table class="t wide" id="in-table"></table></div>
+<p class="sub">Status: <b>source</b> = read from a named document or data set; <b>derived</b> = calculated from sources by a stated rule, or estimated from data; <b>setting</b> = choice of the method or the scenario, not data; Series show first year, 2030, 2035 and last year.</p></div>
+<details open><summary>How the main series are built</summary>
+<table class="t">
+<tr><td>Real risk-free rate</td><td>ECB AAA euro-area yield curve (Svensson, 2026-11-16). For a project decided in year t: the average forward rate over its 23 years (3 years of construction and 20 of operation), minus the survey-based long-term inflation expectation (2.02%).</td></tr>
+<tr><td>Deflator</td><td>HICP annual averages up to 2025; from 2026 it grows with the long-term inflation expectation. Rescaled so that the base year equals 1.</td></tr>
+<tr><td>Electricity price</td><td>Danish Energy Agency, AF26: spot price in DK2 for 2030, 2035 and 2050, interpolated linearly. Flat before 2030 (assumption). It is the <i>mean path</i>; today's deviation from it is the starting state.</td></tr>
+<tr><td>ETS price</td><td>Finansministeriet's ETS1 projection published in AF26, 2026–2050; extended to 2062 at the 2040–50 growth rate (assumption).</td></tr>
+<tr><td>ETS history</td><td>EEX primary-market auction reports, 2012–2026: the clearing price of every EUA auction day (2,936 days). Used for the volatility (sample from 2018) and the starting state of the ETS price.</td></tr>
+<tr><td>Electricity history</td><td>Energi Data Service, DK2 day-ahead prices 2010–2026, monthly means in base-year euros; used for the volatility and mean-reversion estimates.</td></tr>
+<tr><td>Removal-unit price</td><td>Level: the Puro.earth / Nasdaq CORCX index, October 2026: 158 EUR/t (the biochar index CORCCHAR: 153; the composite is dominated by biochar, so permanent BECCS removals are likely dearer). The monthly series is a commercial product, so the sample is short: six observations from December 2025 to October 2026 (135, 139, 138, 151, 134, 158 EUR/t; some implied by the percentage changes on the Puro.earth page, some read from its chart). Volatility σ = 0.22 (standard error 0.07) is estimated from them; the real trend is zero (the estimated drift of 16% a year has a standard error of 22%); the correlations with ETS and electricity are set to zero because only three monthly pairs exist (a correlation would have to exceed 0.997 to be significant). Each has a robustness variant (σ between 0.10 for long-term contracts and 0.50; the EU ETS since 2018 gives 0.35). Policy reference: the Danish NECCS fund's 2024 award pays 968–2,600 DKK/t (volume-weighted 1,039 DKK/t, about 139 EUR/t) for 8 years.</td></tr>
+<tr><td>CO<sub>2</sub> tax</td><td>The national tax for quota-covered plants (act on CO<sub>2</sub>e emissions of quota-covered sectors; municipal waste incineration above 20 MW is covered): 128.1 DKK/t in 2026 rising to 355.8 DKK/t from 2030 in 2015 level, times the statutory index 1.209 = 155 DKK/t in 2026 and 430 DKK/t (57.5 EUR/t) from 2030 in 2026 money; it comes on top of the ETS price. The model assumes that the plant is in this ETS-type regime (a regime assumption); the standard waste CO<sub>2</sub> tax of 860 DKK/t is not modelled.</td></tr>
+<tr><td>Free allowances</td><td>Danish waste plants above 20 MW have been in the quota system since 2013 (a voluntary national decision) and receive free allowances by their eligible district-heat deliveries. The allocation of the plant is 40,350 t a year for 2026–2030 (Commission list of free allocation, confirmed by the Union Registry history of the installation); the Climate Ministry's projection assumes that it continues to 2030 and is zero afterwards, because there is no legal basis for later years. The model follows this: the allocation is kept to 2030 and is zero from 2031. The phase-out path of the EU Directive (to zero in 2034) and the Commission's July 2026 proposal (free allocation for district heating until 2040) are robustness variants.</td></tr>
+<tr><td>Waste composition</td><td>The fossil share of the energy in the waste burnt (it sets how many captured tonnes are fossil, which save ETS and tax, and how many are biogenic, which can earn removal units) is taken from the Climate Ministry's national energy balance (KF26): 54% in 2026–2030, 52% in 2031–2033 and 48% from 2034, as more plastic is sorted out for recycling. The same table reproduces the history in the ministry's note (45% until 2017, 58% in 2022–2024), which confirms what the column means. It is a national average; the plant's own mix may differ (robustness: ±10 points). The CO<sub>2</sub> emission factors come from the same source (fossil 79.5 t/TJ, biogenic 112.8 t/TJ).</td></tr>
+<tr><td>Utilisation</td><td>An assumption bounded by sources. The share of the year in which the plant produces starts at the observed 90% and rises linearly to 94.2% in 2030, the most the three weeks of annual maintenance shutdown allow (stated in the Climate Ministry's KF26 note and in the DEA datasheets). Variants: 91.3% (8,000 full-load hours, the DEA catalogue) and a path to 99% in 2030.</td></tr>
+<tr><td>Capture rate</td><td>90% to 2030, rising linearly to 95% in 2040 (the datasheets' own path; 90% is the design value of amine capture in the Danish Energy Agency's catalogue, which is also the source of the cost inputs). Variants: a ramp to 95% by 2030, flat 90%, and 85%.</td></tr>
+<tr><td>Costs</td><td>Capture plant, terminal, storage and learning come from the Danish Energy Agency's datasheets (February 2024), interpolated to 2026. The datasheets are in 2020 euros; converting from 2020 to 2026 money raises all DEA costs by 25%. Capture CAPEX is 277 m EUR in 2026 money (4.23 m EUR per t/h times the plant's capture capacity of 65.4 t of CO<sub>2</sub> per hour). Learning follows the datasheets' own decline (CAPEX 1.6% a year, storage OPEX 0.6%).</td></tr>
+<tr><td>Contingency</td><td>22.5% of capture, terminal and heat pump CAPEX, the midpoint of the 15 to 30% range of the NETL cost estimation guidelines. The DEA catalogue says that its costs exclude contingency, owner's costs and interest during construction. Variants: 15%, 30% and 40%, and CAPEX ±20%.</td></tr>
+<tr><td>Transport</td><td>A dedicated ship: the plant pays for a whole ship at its own volume, 20.5 EUR/t in 2020 prices, from the DEA ship datasheet (10,000 t ship) on the datasheet's example route of 700 km each way (about the sea distance Copenhagen – Nini West). The share of a fully used shared ship (14.0 EUR/t) is a variant, as are other routes (Havnsø by ship or pipeline, Northern Lights) and the tariffs of 300 DKK/t (12,500 m<sup>3</sup> ship) and 500 DKK/t (small ship) from the scenario annex of the Copenhagen Carbon Capture Cluster (2023).</td></tr>
+<tr><td>Plant size</td><td>Capacity is the full-load capacity, 37.8 MW electricity and 175.4 MW heat: ARC's reported sales of 2024 divided by 8,760 h are averages that already contain the 90% utilisation, so they are divided by the utilisation once to give the capacity.</td></tr>
+<tr><td>Capture energy and heat pump</td><td>The capture plant (65.4 t of CO<sub>2</sub> per hour) takes 12.1 MW of electricity and 33.0 MW of heat from the plant, from the DEA datasheets: steam for the solvent minus the part of the waste heat that can be exchanged directly with district heating water. The cooler waste heat is given back to district heating by a heat pump (a modelling setting, not taken from the design of the reference plant): a compression heat pump on waste heat from the DEA district heating datasheets (COP 4.7, 0.94 million EUR per MW) delivers the 33.0 MW and uses 7.1 MW of electricity; its CAPEX (30.8 million EUR in 2025 money) and O&amp;M are added, so the heat loss is zero and the electricity loss 19.2 MW (51% of production). A variant without the heat pump loses the heat.</td></tr>
+<tr><td>Heat price</td><td>The heat given up to the capture plant is valued at 63% of the electricity price, which reproduces the 2026 waste-heat price cap for plants with electricity production (100 DKK/GJ = 48 EUR/MWh; the regulator's cap is a simple average of the production costs of reference technologies). Variants: 50% and 80%.</td></tr>
+<tr><td>Lifetime</td><td>Three years of construction and 20 years of operation (a setting). 20 years is our own middle ground. It is below the DEA technical lifetime of 25 years because the host incinerator (opened 2017) and the political aim to cut incineration capacity limit the years of operation, and above 15 years because the owners are likely to reinvest in the host plant. Variants: 25 and 15 years.</td></tr>
+<tr><td>Tax</td><td>Left at 0. Since 2025 Danish waste plants that produce electricity are taxable (corporate rate 22%; act of 2023 amending the corporate tax act), but the option valuation needs cash flows that are linear in prices and the model's tax with no loss carry-forward is not. Taxation with full loss offset would be a model extension.</td></tr>
+<tr><td>Risk premium</td><td>Added to the real risk-free rate to give the discount rate and built forward-looking from Damodaran's January 2026 tables: 38.5% debt (Ba2 spread 2.56% plus a construction premium of 0.45%, from Moody's project finance default study) and 61.5% equity (asset beta 0.80 for environmental and waste services in Western Europe times the historical premium of stocks over T-bonds 1983–2025, 6.84%), giving a premium of 4.5%; with the 2026 risk-free rate (1.7%) the discount rate is 6.3%. Variants: the implied market premium of January 2026 (4.23%) gives 3.2%; the add-on build-up with one point each for illiquidity and construction gives 4.9%; the mean asset beta of the listed capture technology firms (1.29) gives 6.6%. See the table.</td></tr>
+</table></details>
+</div></section>
+
+<section class="step" id="s4"><div class="num">4</div><div>
+<h2>Cash flows of one project</h2>
+<p>For a given τ the project has a deterministic physical profile (heat and electricity output, captured CO<sub>2</sub> split into <b>biogenic</b> and <b>fossil</b> tonnes). Only biogenic tonnes can earn carbon-removal revenue; fossil tonnes avoid ETS cost and CO<sub>2</sub> tax.</p>
+<div class="eq">NPV(τ) = Σ<sub>k</sub> CF<sub>k</sub> / (1+r<sub>τ</sub>)<sup>k−1</sup>,&nbsp; r<sub>τ</sub> = real risk-free<sub>τ</sub> + risk premium</div>
+<p>One constant real rate is used for the project and for waiting. CAPEX and OPEX fall with a learning rate, so a later τ is cheaper.</p>
+<div class="card"><h3>NPV components of investing in the first year (million EUR, base-year money)</h3><p class="sub">Price-lock removal rule. Costs left, revenues right.</p><div id="f-npv"></div></div>
+<details open><summary>What is in the cash flows</summary>
+<table class="t">
+<tr><td>CAPEX</td><td>capture unit and transport terminal plus contingency, paid over the construction years; falls with a learning rate for later decision dates.</td></tr>
+<tr><td>Removal revenue</td><td>biogenic tonnes captured × price of certified removal units, under the chosen removal rule (section 10).</td></tr>
+<tr><td>ETS cost avoided</td><td>fossil tonnes captured × ETS price, net of free allowances still received.</td></tr>
+<tr><td>CO<sub>2</sub> tax avoided</td><td>fossil tonnes captured × Danish CO<sub>2</sub> tax (scheduled path).</td></tr>
+<tr><td>Capture OPEX, transport, storage</td><td>fixed and variable operating cost, per-tonne transport and storage fees.</td></tr>
+<tr><td>Lost energy sales</td><td>capture uses electricity and heat that would otherwise be sold (energy penalty).</td></tr>
+<tr><td>Policy cash flows, tax</td><td>instrument payments (section 9); corporate tax = rate × max(EBIT, 0) with straight-line depreciation (0% in the base set, a municipal plant).</td></tr>
+</table>
+<p>The physical profile (captured tonnes by year) depends on utilisation, capture rate and the biogenic share of the waste, all as paths over calendar years.</p>
+</details>
+
+</div></section>
+
+<section class="step" id="s5"><div class="num">5</div><div>
+<h2>Price processes</h2>
+<p>Three prices are uncertain: EU ETS (ETS), carbon-removal units (NE) and electricity (el). Each has a deterministic expected path m(t) and a random log-deviation Y:</p>
+<div class="eq">X<sub>i</sub>(t) = m<sub>i</sub>(t) · exp( Y<sub>i</sub>(t) − ½ Var[Y<sub>i</sub>(t)] ),&nbsp; dY = σ dW &nbsp;(or dY = −κY dt + σ dW)</div>
+<p>The correction term makes E[X<sub>i</sub>(t)] = m<sub>i</sub>(t) exactly. Annual shocks are correlated through a Cholesky factor. The same random numbers are reused in every scenario (<b>common random numbers</b>), so differences between policies are not simulation noise.</p>
+<div class="grid c3" id="f-paths"></div>
+<p class="note">Volatilities and correlations are those of the base parameter set: ETS σ and electricity σ are shown in the panel titles; the removal-unit volatility is estimated from six observations.</p>
+<details open><summary>Theory: the price model, expectations and calibration</summary>
+<p><b>Why this form.</b> Each price is its expected path times a random factor with mean one. So the expected path can be taken straight from external projections (AF26, Finansministeriet) while the model only decides how far prices scatter around it.</p>
+<p><b>Brownian or mean-reverting.</b> A Brownian deviation lets uncertainty grow without limit. That suits a long-lived policy-driven price such as ETS, but not electricity, whose shocks fade. A mean-reverting (OU) deviation has bounded variance σ²/(2κ) and a half-life of 0.69/κ years.</p>
+<div class="eq">Y<sub>t+1</sub> = e<sup>−κ</sup> Y<sub>t</sub> + ε, &nbsp; Var(ε) = σ²(1 − e<sup>−2κ</sup>)/(2κ)</div>
+<p><b>Calibration.</b> The OU parameters come from a regression of each month's value on the previous one (exact discretisation). The log price is first de-seasonalised by month. Standard errors follow from the regression covariance by the delta method. The electricity fit on 2010–2026 gives a half-life of about 0.7 years, with wide uncertainty and strong sensitivity to the crisis years 2021–23.</p>
+<p><b>Applied in the base parameter set.</b> The electricity κ (0.94 per year) and σ (0.78) are taken from this fit; ETS is Brownian with σ = 0.35 estimated from EEX auction prices (month-end prices 2018–2026, standard error 0.024; daily returns give 0.42 and monthly means 0.29, so the number depends on the sampling horizon; variance ratios of 3, 6 and 12 month changes are close to one, which supports a random walk). The sample starts in 2018 because the variance of monthly changes in 2012–2017, when allowances traded at 3–8 EUR/t before the market stability reserve reform, is 2.7 times higher (σ = 0.58); all years together give 0.46, which is a robustness variant. Its starting state is about zero: the last month's auction prices (87.6 EUR/t) are close to the Finansministeriet path for 2026 (88.8). Removal units are Brownian with σ = 0.22, estimated from six observations of the CORCX index (standard error 0.07); the value is varied between 0.10 and 0.50 in the robustness runs. A zero κ in the parameter file means Brownian.</p>
+<p><b>Starting state.</b> The plant decides in a world where today's electricity price is not on its expected path. The model therefore starts each factor at an observed deviation y<sub>0</sub> from its expected path (so that the first-year price is m(t<sub>0</sub>)·e<sup>y<sub>0</sub></sup>), and the expected price then reverts towards the path at speed κ: E[Y<sub>t</sub>] = e<sup>−κ(t−t<sub>0</sub>)</sup> y<sub>0</sub>. For electricity, y<sub>0</sub> is the log of the last 12 months' mean real price (118.5 EUR/MWh, weighted by the number of price records, 2025-12 to 2026-11) over the expected 2026 price (76.3): about +0.44. The starting state of ETS is the log of the last 20 auctions' mean price over the expected 2026 price (−0.01); that of removal units is zero (no observed series). The starting state also enters the calibration of λ and the risk-neutral valuation.</p>
+<p><b>Closed-form expectations.</b> Because prices are lognormal, the expected price and the expected value of a put (needed for floors and one-sided contracts) are formulas, not simulations. With mean μ and log-variance v:</p>
+<div class="eq">E[max(K − X, 0)] = K·N(−d<sub>2</sub>) − μ·N(−d<sub>1</sub>), &nbsp; d<sub>1</sub> = (ln(μ/K) + v/2)/√v, &nbsp; d<sub>2</sub> = d<sub>1</sub> − √v</div>
+<p><b>Correlation.</b> Annual shocks are correlated through a Cholesky factor. The ETS–electricity correlation is estimated from monthly shocks (0.07); the correlations with the removal-unit price are set to zero because the index has too few observations.</p>
+</details>
+
+</div></section>
+
+<section class="step" id="s6"><div class="num">6</div><div>
+<h2>Value of investing, given today's prices</h2>
+<p>At a decision date τ the model needs the expected NPV <b>given the current state</b>. Cash flows are linear in prices (policy payoffs are put or call type), so expectations of future prices come in <b>closed form</b> from the lognormal moments. No inner simulation is needed. A nested Monte Carlo version exists only as a test.</p>
+<div class="card"><h3>NPV of investing against the removal price</h3><p class="sub">Other prices on their mean paths. Invest only where the line is above zero; later years are cheaper because of learning.</p><div id="f-npvcurve"></div></div>
+<details open><summary>Theory: why the value of investing is exact, not simulated</summary>
+<p>At a decision date the model needs E[NPV | prices today]. Cash flows are <b>linear</b> in the prices, and policy payments are linear or put-type, so every expectation is available in closed form from the lognormal moments of section 5. That is what makes the option solver fast: the value of investing at each simulated state is one function call. The restriction is that corporate tax must be zero, because tax = rate × max(EBIT, 0) is not linear. A nested Monte Carlo version of the same function exists only as a test.</p>
+<p>The lines differ across decision years because of learning (investment cost falls), the changing expected price paths (ETS, electricity, CO<sub>2</sub> tax) and the discount rate, which follows the yield curve at the decision date. All of these are deterministic.</p>
+</details>
+
+</div></section>
+
+<section class="step" id="s7"><div class="num">7</div><div>
+<h2>The option to wait</h2>
+<p>If NPV is negative today it may turn positive later. The plant therefore holds an option: invest at the date that maximises value. At each date it compares <b>investing now</b> with the <b>expected value of waiting</b>, working backwards from the last date.</p>
+<div class="eq">V<sub>τ</sub> = max( NPV(τ), E[ V<sub>τ+1</sub> | state at τ ] ),&nbsp; V<sub>last</sub> = max(NPV, 0)</div>
+<details open><summary>Theory: dynamic programming on the decision grid</summary>
+<p>Let V<sub>k</sub> be the value of the opportunity at decision date k. At the last date the plant invests only if NPV is positive. At earlier dates it takes the larger of NPV and the <b>continuation value</b>, the expected value at the next date, V<sub>k+1</sub>. This is Bellman's principle: the optimal rule from tomorrow on is independent of how we got here.</p>
+<p><b>Units.</b> Values are in base-year money, so no further discounting is applied between decision dates.</p>
+</details>
+
+</div></section>
+
+<section class="step" id="s8"><div class="num">8</div><div>
+<h2>Least-squares Monte Carlo (three factors)</h2>
+<p>With three correlated prices a recombining lattice is impractical. The model uses the Longstaff–Schwartz method:</p>
+<table class="t">
+<tr><td>1. Simulate</td><td>training paths of the three prices over the decision dates.</td></tr>
+<tr><td>2. Go backwards</td><td>at each date, take the paths where investing has positive value. Regress their realised future value on a polynomial of the prices (degree 2 in price levels).</td></tr>
+<tr><td>3. Rule</td><td>invest if the exercise value exceeds the fitted continuation value; otherwise wait.</td></tr>
+<tr><td>4. Evaluate</td><td>apply the rule on a <b>separate</b> set of paths. This two-pass design removes in-sample bias; the result is a lower bound with a valid standard error.</td></tr>
+</table>
+<div class="card"><h3>One regression step, decision date <span id="lsmc-year"></span></h3><p class="sub">Each dot is a simulated path that has positive exercise value. The fitted line estimates what waiting is worth.</p><div id="f-lsmc"></div></div>
+<p>The crossing point is the <b>trigger price</b>: above it, investing beats waiting. Repeating this at every date traces the exercise boundary.</p>
+<details open><summary>Theory: regression, bias and numerical settings</summary>
+<p><b>The idea.</b> The continuation value is a conditional expectation of a future value. Longstaff and Schwartz estimate it by regressing, across simulated paths, the realised future value on a polynomial in today's state. Only paths where investing has positive value are used, because only there does the decision matter.</p>
+<p><b>Basis.</b> The default regresses on price <i>levels</i> with a degree-2 polynomial, which suits payoffs linear in prices. Regressing on log prices needs degree 3 for the same accuracy (convergence tested).</p>
+<p><b>Bias and error.</b> The rule is fitted on training paths and applied to <b>independent</b> evaluation paths. An imperfect rule cannot beat the optimal one, so the result is a <b>lower bound</b> with a valid standard error. The same random numbers are used for every policy scenario (common random numbers), so differences between policies are precise even when levels are noisy. Antithetic draws are available.</p>
+<p><b>Trigger prices.</b> The exercise boundary is read from the fitted rule along one price axis with the other prices at their mean. Near the crossing the two curves are almost parallel, so the trigger is estimated imprecisely; treat it as indicative.</p>
+</details>
+
+</div></section>
+
+<section class="step" id="s9"><div class="num">9</div><div>
+<h2>Policy instruments and three channels</h2>
+<p>An instrument changes cash flows only if it is <b>eligible</b> in the decision year. Its expected effect enters the NPV and the exercise decision. Three channels:</p>
+<table class="t">
+<tr><td>Level</td><td>raises expected value: capex grant, fixed premium per tonne, lower transport and storage cost.</td></tr>
+<tr><td>Volatility</td><td>narrows revenue risk: contract for difference (CCfD), price floor.</td></tr>
+<tr><td>Window</td><td>support that expires: it pulls investment forward before it closes.</td></tr>
+</table>
+<div class="grid c2">
+<div class="card"><h3>Revenue per tonne against the market price</h3><p class="sub">Premium 50 EUR/t; strike and floor 150 EUR/t.</p><div id="f-payoff"></div></div>
+<div class="card"><h3>Support window</h3><p class="sub">Example: a grant open in the first three decision years (2026–2028). After closing, the investor loses it.</p><div id="f-window"></div></div>
+</div>
+<p>Public cost is the expected present value of what the state pays, discounted at the risk-free rate plus a public premium. Clawed-back revenue counts as negative cost.</p>
+<details open><summary>Theory: the three channels in plain words</summary>
+<p><b>Level.</b> Support that raises expected value shifts the whole value-of-investing curve upwards, so the trigger price falls and the plant invests sooner. Effect size grows with the amount.</p>
+<p><b>Volatility.</b> Waiting is valuable because upside prices can be captured while downside prices can be avoided by not investing. An instrument that pays when prices are low (a floor, a contract for difference) makes the downside less costly, so the value of waiting falls and investment moves earlier. A <i>symmetric</i> contract removes the upside as well. With a constant discount rate the effect works only through this payoff shape.</p>
+<p><b>Window.</b> Support that is open only in some years rewards investing before it closes. It brings investment forward, but possibly for projects that would otherwise have waited for better information.</p>
+<p><b>Mechanics.</b> Each instrument reports its expected cash effect and expected public cost by year, given the state at the decision date. An instrument has an <i>eligible</i> test (is it open for a decision in this year?) and a <i>support</i> flag (does it count as public support for the stacking rules?). The flag is a switch so that scenarios can change what counts as support.</p>
+<p><b>Public cost.</b> Expected cost is discounted at the real risk-free rate plus a public premium (government cost of funds, no project risk premium), in base-year money. A pure transfer costs the state what the plant receives; a symmetric contract has negative cost when prices are high; clawed-back revenue counts as negative cost.</p>
+</details>
+<h3 style="font-size:15px;margin:18px 0 4px">Instruments implemented in the code</h3>
+<p class="note" style="border-left-color:var(--series-1)">Generated from the code (names, parameters, descriptions). The "Background" lines are written by hand.</p>
+<div id="f-catalog-instr"></div>
+
+</div></section>
+
+<section class="step" id="s10"><div class="num">10</div><div>
+<h2>Carbon-removal market rules</h2>
+<p>Two mechanisms describe how removal units are sold when the plant also receives public support.</p>
+<div class="grid c2">
+<div><p><b>Enabling offtake.</b> A share φ of expected removal volume is contracted at investment for M years at a locked price (1+π)·P<sub>NE</sub>(τ). The rest is sold at spot.</p>
+<div class="card"><h3>Locked price against spot</h3><p class="sub">One simulated removal-price path; investment in 2028.</p><div id="f-lock"></div></div></div>
+<div><p><b>Stacking.</b> Share <i>s</i> of biogenic tonnes that can be sold as certified units when public support is also received:</p>
+<table class="t">
+<tr><td>Full stacking</td><td><i>s</i> = 1</td></tr>
+<tr><td>Proportional</td><td><i>s</i> = F<sub>units</sub> / (F<sub>units</sub> + F<sub>public</sub>), solved by fixed point</td></tr>
+<tr><td>Clawback</td><td>units sold, share c of unit revenue repaid</td></tr>
+<tr><td>Exclusion</td><td><i>s</i> = 0 if any support is received</td></tr>
+</table>
+<p>Participation is <b>mandatory</b> (support always taken) or <b>voluntary</b> (taken only if it raises expected value at τ; ties decline).</p></div>
+</div>
+<h3 style="font-size:15px;margin:18px 0 4px">Rules implemented in the code</h3>
+<div id="f-catalog-rules"></div>
+<details open><summary>Theory: what the removal and stacking rules do</summary>
+<p><b>Enabling offtake.</b> Buyers of removal units can commit before construction. A committed volume at a locked price reduces price risk for that share of revenue and can lift the price by a premium π. Locking raises expected value if the premium is positive, and reduces exposure to the removal price even when it is zero.</p>
+<p><b>Stacking.</b> If the plant gets public support and also sells removal units, who may count the same tonne? The stacking rule decides how much unit revenue the plant may keep. Stricter rules make support less attractive for plants relying on unit sales.</p>
+<p><b>Mandatory or voluntary.</b> Under <i>mandatory</i> participation the plant always takes the support package. Under <i>voluntary</i> participation it takes it only if its expected value at the decision date is higher than without (ties decline). The two coincide when stacking is unrestricted.</p>
+</details>
+
+</div></section>
+
+<section class="step" id="s11"><div class="num">11</div><div>
+<h2>Metrics</h2>
+<p><b>Value of waiting</b> = option value − max(immediate-decision NPV, 0). Timing is measured on the evaluation paths. Policy effects are <b>paired differences</b> against the baseline on the same paths, with delta-method standard errors for ratios.</p>
+<div class="tiles" id="tiles"></div>
+<div class="grid c2">
+<div class="card"><h3>When does the baseline invest?</h3><p class="sub">Share of paths investing in each year (real-world probabilities).</p><div id="f-dist"></div></div>
+<div class="card"><h3>Acceleration by instrument</h3><p class="sub">Years earlier than baseline in the mean (never-invest paths counted at the window end).</p><div id="f-accel"></div></div>
+</div>
+<div class="card"><h3>Robustness: does the result survive other assumptions?</h3><p class="sub">Each row changes one assumption of the base set. NPV = value of investing immediately without support; P(invest) = share of paths that invest; the last three columns give the acceleration (years earlier than the variant's own baseline) of a 20% capex grant, a mean-preserving ETS contract and a 30% grant open for three years. Million EUR.</p>
+<div class="controls"><label>Valuation <select id="rb-method"></select></label><label>Group <select id="rb-group"></select></label><label>Search <input id="rb-search" type="search" placeholder="variant"></label></div>
+<div style="overflow-x:auto"><table class="t wide" id="rb-table"></table></div></div>
+<details><summary>Experiments: what each script does</summary>
+<table class="t">
+<tr><td><code>23_channels</code></td><td>Level: fixed premium and capex grant of increasing size. Volatility: contracts for difference whose strike makes them worth zero in expectation at the first decision date (so they change risk, not expected value), with increasing coverage; removal-price floors. Window: the same grant with the window closing in each decision year in turn.</td></tr>
+<tr><td><code>24_removal_rules</code></td><td>Enabling offtake (share and premium grid) against pure spot sales; the four stacking rules, mandatory and voluntary, each with a grant and a premium.</td></tr>
+<tr><td><code>22_equal_cost</code></td><td>The instruments of the scenario file scaled to the same public cost, and alternatively to the same effect on the NPV of immediate investment, as a reference design.</td></tr>
+<tr><td><code>25_robustness</code></td><td>70 variants (process, correlation, discounting, costs, decision window, market proxy, numerics) for a grant, a mean-preserving contract and a window grant.</td></tr>
+</table>
+<p>All run with both valuation methods on common random numbers. Results are tidy CSV files in <code>results/experiments/</code> with a parameter hash and the package version.</p>
+</details>
+<details open><summary>Comparing instruments at equal public cost</summary>
+<p>Instruments differ in generosity, so a 20% grant and a 150 EUR/t contract cannot be compared as they stand. Each instrument is therefore <b>scaled</b> (grant share, premium rate, contract strike, floor, or cost reduction together with its public cost) until its expected public cost, averaged over all evaluation paths and discounted to the base year, equals that of a reference design. The scale is found by a bracketing search on fixed shocks (the cost is then a deterministic function of the scale). Paths that never invest cost nothing. Designs are described in TOML scenario files (<code>data/params/scenarios/</code>), so any design can be run on any parameter set.</p>
+<p class="note">Window instruments are scaled in generosity only; the window and the award probability are design features. The reference here is the 20% capex grant. Under the risk-neutral method the option value, the public cost and the equal-cost target are risk-neutral expectations, while timing, probabilities and tonnes come from real-world paths (the exercise rule fitted under Q is applied to real-world paths on the same shocks).</p>
+</details>
+<div class="card"><h3>Equal public cost: instruments scaled to the cost of a 20% capex grant</h3><p class="sub">2026 parameter set, price-lock rule. The two methods use different public costs, hence different targets. Scale = multiple of the instrument's template (e.g. 0.48 × 50 EUR/t). Million EUR, base-year money.</p><div id="f-ec"></div></div>
+<details open><summary>Realistic instruments sized to the investment gap</summary>
+<p>The <b>investment gap</b> is the value of waiting at the first decision date: the option value without support minus the immediate-decision NPV (the optimal lump-sum subsidy of Hu et al. 2022). It is positive whenever waiting is worth more than investing now, also when the immediate NPV is positive. Twelve designs modelled on instruments in use or discussed (the Danish NECCS fund's per-tonne premium, a CCS-fund-type call, an Innovation-Fund-type grant call, a state transport and storage network, an offtake guarantee and a contract for difference on removal units, ETS carbon contracts, two packages) are each scaled until their effect on the immediate-decision NPV closes 50%, 100% or 150% of the gap, so that they are compared at the same effect on the investment case and differ in public cost, timing and tonnes. Calls and tenders are open for the first three decision years and are won with a stated chance (30% and 25%): the expected effect and cost are scaled by that chance. The measures are the probability of investing within the ten-year window, extra tonnes stored by 2035 and the public cost per extra tonne stored over the project life; the mean decision year is not used because the window censors it.</p>
+<p class="note">A two-sided contract for difference can have a negative expected public cost under real-world prices: the state collects when prices are high, and investment happens in high-price states. Cost per extra tonne is empty where the extra tonnes are not positive. Public cost is the risk-neutral cost under the risk-neutral method and the real-world cost under the constant-rate.</p>
+</details>
+<div class="card"><h3>Realistic instruments at equal effect on the investment case</h3><p class="sub">2026 parameter set. Choose the valuation method and the share of the gap that is closed. Million EUR, base-year money; tonnes in thousands.</p><div id="f-gs-ctl" class="ctl"></div><div id="f-gs"></div></div>
+<table class="t"><tr><th>Metric</th><th>Meaning</th></tr>
+<tr><td>Option value, immediate-decision NPV ("static NPV")</td><td>value with and without the right to wait</td></tr>
+<tr><td>P(invest by 2030 / 2035)</td><td>cumulative exercise probability</td></tr>
+<tr><td>Expected decision year</td><td>conditional on investing, and censored at the end of the decision window</td></tr>
+<tr><td>Exercise boundary</td><td>critical removal or ETS price by year</td></tr>
+<tr><td>Stored tonnes</td><td>biogenic and fossil, by 2030, 2035, lifetime</td></tr>
+<tr><td>Public cost</td><td>present value, net of clawback</td></tr>
+<tr><td>Efficiency</td><td>public cost per year of acceleration, per extra tonne stored by 2030/2035</td></tr></table>
+<details open><summary>Definitions of the main metrics</summary>
+<table class="t">
+<tr><td>Value of waiting</td><td>option value minus the larger of the immediate-decision NPV and zero.</td></tr>
+<tr><td>Expected decision year</td><td>average decision year among paths that invest (conditional), and with never-invest paths counted at the end of the decision window (censored). The censored version is the acceleration measure, because a policy can also make more paths invest.</td></tr>
+<tr><td>Acceleration</td><td>baseline censored year minus scenario censored year, from paired paths (same random numbers), with a standard error.</td></tr>
+<tr><td>Public cost efficiency</td><td>expected public cost per year of acceleration, per tonne stored, or per extra tonne stored by 2030 or 2035. Standard errors of these ratios use the delta method.</td></tr>
+<tr><td>Stored tonnes</td><td>biogenic and fossil tonnes captured and stored by 2030, 2035 and over the project life, weighted by the exercise distribution.</td></tr>
+<tr><td>Exercise boundary</td><td>critical removal or ETS price by year, from the fitted rule.</td></tr>
+</table>
+</details>
+</div></section>
+
+<section class="step" id="s12"><div class="num">12</div><div>
+<h2>How the code is checked</h2>
+<table class="t">
+<tr><td>Process moments</td><td>simulated means and variances equal the analytic ones</td></tr>
+<tr><td>Expectations</td><td>closed-form project value equals nested Monte Carlo</td></tr>
+<tr><td>Option bounds</td><td>option value ≥ max(immediate-decision NPV, 0)</td></tr>
+<tr><td>Policy accounting</td><td>transfers net to zero; stacking fixed point lies between exclusion and full stacking</td></tr>
+<tr><td>Scenarios and equal cost</td><td>scenario files are validated field by field; the scaled design reproduces the target cost within 1% on fixed shocks</td></tr>
+<tr><td>Real-world timing</td><td>with zero risk adjustment the real-world paths reproduce the valuation paths; value and public cost do not change when timing moves to real-world paths</td></tr>
+<tr><td>Determinism</td><td>fixed seeds and common random numbers; every result file carries a parameter hash and the package version</td></tr>
+</table>
+
+</div></section>
+<footer id="foot"></footer>
+<div id="err"></div>
+</div></div>
+<div id="tip"></div>
+<script>
+const DATA = /*__DATA__*/null;
+</script>
+<script>
+"use strict";
+window.onerror = (m, s, l) => { document.getElementById("err").textContent += "Error: " + m + " (line " + l + ")\n"; };
+const NS = "http://www.w3.org/2000/svg";
+const HTMLT = { div:1, span:1, h3:1, p:1, i:1, b:1, table:1, thead:1, tbody:1, tr:1, th:1, td:1, select:1, option:1, input:1, code:1, label:1, button:1 };
+const el = (tag, attrs = {}, parent, text) => {
+  const e = tag in HTMLT ? document.createElement(tag) : document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const $ = id => document.getElementById(id);
+const css = n => getComputedStyle($("root")).getPropertyValue(n).trim();
+const isNum = v => typeof v === "number" && isFinite(v);
+const P = Object.fromEntries(DATA.params.map(r => [r.key, r.value]));
+const m1 = v => (v / 1e6).toLocaleString("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const pct = v => (100 * v).toFixed(1) + "%";
+function niceTicks(lo, hi, n = 5) {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw);
+  const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, t = [];
+  for (let v = a; v <= b + step / 2; v += step) t.push(+v.toFixed(10));
+  return t;
+}
+const lin = (d0, d1, r0, r1) => v => r0 + (v - d0) * (r1 - r0) / ((d1 - d0) || 1);
+const textW = (s, size = 11.5) => { const c = textW.c || (textW.c = document.createElement("canvas").getContext("2d")); c.font = size + "px system-ui, sans-serif"; return c.measureText(s).width; };
+
+// tooltip
+const tipEl = $("tip");
+function showTip(x, y, title, rows) {
+  tipEl.replaceChildren();
+  if (title) el("div", { class: "t" }, tipEl, title);
+  for (const r of rows) {
+    const d = el("div", { class: "r" }, tipEl), left = el("span", {}, d);
+    if (r.color) { const k = el("span", { class: "k" }, left); k.style.background = r.color; }
+    left.appendChild(document.createTextNode(r.name)); el("b", {}, d, r.value);
+  }
+  tipEl.style.opacity = 1;
+  const w = tipEl.offsetWidth, h = tipEl.offsetHeight;
+  tipEl.style.left = Math.min(x + 14, window.innerWidth - w - 8) + "px";
+  tipEl.style.top = Math.max(8, Math.min(y + 14, window.innerHeight - h - 8)) + "px";
+}
+const hideTip = () => { tipEl.style.opacity = 0; };
+
+function legend(parent, items) {
+  if (items.length < 2) return;
+  const lg = el("div", { class: "legend" }, parent);
+  for (const l of items) { const s = el("span", {}, lg); const i = el("i", { class: l.kind || "" }, s); i.style.background = l.color; s.appendChild(document.createTextNode(l.name)); }
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
+// generic line chart with axes, optional band, context lines, crosshair tooltip
+// series: {name, color, pts:[[x,y]...], width, dash, context(bool: thin, no tooltip), step(bool)}
+// ---------------------------------------------------------------------------------------------------------------------
+function lineChart(area, o) {
+  const W = o.width || 520, H = o.height || 260, pad = { t: o.ylabel ? 24 : 10, r: 14, b: 34, l: 50 };
+  const all = o.series.flatMap(s => s.pts);
+  let xs = all.map(p => p[0]), ys = (o.fitNamed ? o.series.filter(s => !s.context).flatMap(s => s.pts) : all).map(p => p[1]).filter(isNum).concat(o.band ? o.band.flatMap(b => [b[1], b[2]]) : []);
+  if (o.ylim) ys = ys.concat(o.ylim);
+  const xt = o.xticks || niceTicks(Math.min(...xs), Math.max(...xs), 5), yt = niceTicks(Math.min(...ys), Math.max(...ys), 5);
+  const x = lin(xt[0], xt[xt.length - 1], pad.l, W - pad.r), y = lin(yt[0], yt[yt.length - 1], H - pad.b, pad.t);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": o.aria || o.ylabel || "line chart" }, area);
+  for (const t of yt) {
+    el("line", { x1: pad.l, x2: W - pad.r, y1: y(t), y2: y(t), stroke: t === 0 ? css("--axis") : css("--grid"), "stroke-width": 1 }, svg);
+    el("text", { x: pad.l - 6, y: y(t) + 4, "text-anchor": "end", class: "muted" }, svg, (o.yfmt || String)(t));
+  }
+  for (const t of xt) el("text", { x: x(t), y: H - 14, "text-anchor": "middle", class: "muted" }, svg, (o.xfmt || String)(t));
+  if (o.xlabel) el("text", { x: (pad.l + W - pad.r) / 2, y: H - 1, "text-anchor": "middle" }, svg, o.xlabel);
+  if (o.ylabel) el("text", { x: 4, y: 11, class: "muted" }, svg, o.ylabel);
+  if (o.band) {
+    const up = o.band.map(b => `${x(b[0])},${y(b[2])}`), dn = o.band.slice().reverse().map(b => `${x(b[0])},${y(b[1])}`);
+    el("polygon", { points: up.concat(dn).join(" "), fill: css("--band") }, svg);
+  }
+  for (const v of (o.vlines || [])) {
+    el("line", { x1: x(v.x), x2: x(v.x), y1: pad.t, y2: H - pad.b, stroke: css("--axis"), "stroke-dasharray": "4 3" }, svg);
+    if (v.label) el("text", { x: x(v.x) + 4, y: pad.t + 10, class: "muted" }, svg, v.label);
+  }
+  const clipId = "clip" + Math.random().toString(36).slice(2); const cp = el("clipPath", { id: clipId }, svg); el("rect", { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b }, cp);
+  for (const s of o.series) {
+    const d = s.pts.filter(p => isNum(p[1])).map((p, i) => (i ? "L" : "M") + x(p[0]) + "," + y(p[1])).join(" ");
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": s.width || 2, "stroke-dasharray": s.dash || "", "stroke-linejoin": "round", "stroke-linecap": "round", opacity: s.context ? .75 : 1, "clip-path": `url(#${clipId})` }, svg);
+  }
+  for (const a of (o.labels || [])) el("text", { x: x(a.x), y: y(a.y), "text-anchor": a.anchor || "start", class: "strong" }, svg, a.text);
+  for (const pt of (o.points || [])) el("circle", { cx: x(pt.x), cy: y(pt.y), r: 3, fill: pt.color, opacity: .55 }, svg);
+  // crosshair tooltip on the named series
+  const named = o.series.filter(s => !s.context);
+  if (named.length && !o.noTip) {
+    const xv = [...new Set(named.flatMap(s => s.pts.map(p => p[0])))].sort((a, b) => a - b);
+    const cross = el("line", { y1: pad.t, y2: H - pad.b, stroke: css("--axis"), opacity: 0 }, svg);
+    const hit = el("rect", { x: pad.l, y: pad.t, width: W - pad.l - pad.r, height: H - pad.t - pad.b, fill: "transparent" }, svg);
+    hit.addEventListener("pointermove", e => {
+      const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * W, v = x.inv ? 0 : xt[0] + (px - pad.l) * (xt[xt.length - 1] - xt[0]) / (W - pad.l - pad.r);
+      const xn = xv.reduce((b, c) => Math.abs(c - v) < Math.abs(b - v) ? c : b, xv[0]);
+      cross.setAttribute("x1", x(xn)); cross.setAttribute("x2", x(xn)); cross.setAttribute("opacity", 1);
+      showTip(e.clientX, e.clientY, (o.xlabel ? o.xlabel + " " : "") + (o.xfmt || String)(xn),
+        named.map(s => { const p = s.pts.find(q => q[0] === xn); return p && isNum(p[1]) ? { name: s.name, color: s.color, value: (o.yfmt || String)(+p[1].toFixed(2)) } : null; }).filter(Boolean));
+    });
+    hit.addEventListener("pointerleave", () => { cross.setAttribute("opacity", 0); hideTip(); });
+  }
+  return { svg, x, y };
+}
+
+// ---- 1 timeline
+(function () {
+  const L = P.buildtime, N = P.lifetime, W = 900, H = 120, x0 = 20, tot = L + N + 1, u = (W - 2 * x0) / tot;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "timeline" }, $("f-timeline"));
+  const box = (a, b, fill, txt, tcls) => { el("rect", { x: x0 + a * u, y: 42, width: (b - a) * u - 2, height: 34, rx: 4, fill }, svg); el("text", { x: x0 + (a + b) / 2 * u, y: 63, "text-anchor": "middle", class: tcls }, svg, txt); };
+  el("text", { x: x0, y: 16, class: "strong" }, svg, "Decision in year τ");
+  el("line", { x1: x0 + 1, x2: x0 + 1, y1: 22, y2: 80, stroke: css("--series-2"), "stroke-width": 2 }, svg);
+  box(0, L, css("--series-2"), "", "onfill"); el("text", { x: x0 + 3, y: 36, class: "muted" }, svg, `CAPEX τ…τ+${L - 1}`);
+  box(L, L + N, css("--series-1"), `Operation: ${N} years from τ+${L}`, "onfill");
+  for (let k = 0; k <= L + N; k += 4) { el("line", { x1: x0 + k * u, x2: x0 + k * u, y1: 80, y2: 86, stroke: css("--axis") }, svg); el("text", { x: x0 + k * u, y: 100, "text-anchor": "middle", class: "muted" }, svg, k === 0 ? "τ" : "τ+" + k); }
+  el("text", { x: W - x0, y: 16, "text-anchor": "end" }, svg, `Discount rate r = ${(100 * P.discount_first).toFixed(2)}% (${(100 * P.riskfree_first).toFixed(2)}% risk-free + ${(100 * P.risk_premium).toFixed(2)}% premium); first CAPEX year has factor 1`);
+})();
+
+// ---- 2 NPV components (horizontal bars)
+(function () {
+  const names = { capex: "CAPEX", removal_revenue: "Removal-unit revenue", co2_tax_avoidance: "CO₂ tax avoided", ets_avoidance: "ETS cost avoided", opex_capture: "OPEX capture", opex_energy: "Lost energy sales", opex_transport: "Transport", opex_storage: "Storage", policy_effect: "Policy", tax: "Tax", total: "NPV (total)" };
+  const rows = DATA.npv_breakdown.filter(r => Math.abs(r.pv_base_year) > 1);
+  const W = 760, band = 30, pad = { t: 6, r: 80, b: 24, l: 160 }, H = pad.t + band * rows.length + pad.b;
+  const vals = rows.map(r => r.pv_base_year / 1e6), ticks = niceTicks(Math.min(0, ...vals) * 1.3, Math.max(0, ...vals) * 1.1, 6), x = lin(ticks[0], ticks[ticks.length - 1], pad.l, W - pad.r);
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "NPV components" }, $("f-npv"));
+  for (const t of ticks) { el("line", { x1: x(t), x2: x(t), y1: pad.t, y2: H - pad.b, stroke: css("--grid") }, svg); el("text", { x: x(t), y: H - 8, "text-anchor": "middle", class: "muted" }, svg, t); }
+  el("line", { x1: x(0), x2: x(0), y1: pad.t, y2: H - pad.b, stroke: css("--axis") }, svg);
+  rows.forEach((r, i) => {
+    const v = r.pv_base_year / 1e6, cy = pad.t + band * i + band / 2, tot = r.component === "total";
+    el("text", { x: pad.l - 8, y: cy + 4, "text-anchor": "end", class: tot ? "strong" : "" }, svg, names[r.component] || r.component);
+    const a = Math.min(x(0), x(v)), w = Math.abs(x(v) - x(0));
+    const bar = el("rect", { x: a, y: cy - 9, width: Math.max(w, 1), height: 18, rx: 3, fill: tot ? css("--text-primary") : v >= 0 ? css("--series-1") : css("--series-2") }, svg);
+    el("title", {}, bar, (names[r.component] || r.component) + ": " + m1(r.pv_base_year) + " m EUR");
+    el("text", { x: v >= 0 ? x(v) + 6 : x(v) - 6, y: cy + 4, "text-anchor": v >= 0 ? "start" : "end", class: "strong" }, svg, m1(r.pv_base_year));
+  });
+})();
+
+// ---- 3 sample paths
+(function () {
+  const cfg = [["ets", "EU ETS price (EUR/t)", P.ets_sigma], ["ne", "Removal-unit price (EUR/t)", P.ne_sigma], ["el", "Electricity price (EUR/MWh)", P.el_sigma]];
+  for (const [f, title, sg] of cfg) {
+    const rows = DATA.paths.filter(r => r.factor === f), c = el("div", { class: "card" }, $("f-paths"));
+    el("h3", {}, c, title); el("p", { class: "sub" }, c, `Brownian log-deviation, σ = ${sg.toFixed(2)}`);
+    const series = [];
+    for (let j = 1; j <= 12; j++) series.push({ name: "path " + j, color: css("--context"), width: 1, context: true, pts: rows.map(r => [r.year, r["path" + j]]) });
+    series.push({ name: "Expected path", color: css("--series-1"), width: 2.5, pts: rows.map(r => [r.year, r.mean_path]) });
+    lineChart(c, { series, band: rows.map(r => [r.year, r.q10, r.q90]), width: 340, height: 220, xticks: [rows[0].year, rows[0].year + 3, rows[0].year + 6, rows[rows.length - 1].year], fitNamed: true, aria: title });
+    legend(c, [{ name: "Expected path", color: css("--series-1") }, { name: "10–90% range", color: css("--band"), kind: "box" }, { name: "Sample paths", color: css("--context") }]);
+  }
+})();
+
+// ---- 4 NPV curve
+(function () {
+  const ys = [...new Set(DATA.npv_curve.map(r => r.decision_year))], cols = [css("--series-2"), css("--series-3"), css("--series-1")];
+  const c = $("f-npvcurve"); legend(c, ys.map((y, i) => ({ name: "Invest in " + y, color: cols[i] })));
+  const series = ys.map((yr, i) => ({ name: "Invest in " + yr, color: cols[i], pts: DATA.npv_curve.filter(r => r.decision_year === yr).map(r => [r.ne_price, r.npv_base_year / 1e6]) }));
+  lineChart(c, { series, width: 760, height: 280, xlabel: "Removal price (EUR/t)", ylabel: "NPV, million EUR", yfmt: v => v.toLocaleString("en-US"), xfmt: v => v });
+})();
+
+// ---- 6 LSMC step
+(function () {
+  const sc = DATA.lsmc_scatter, cv = DATA.lsmc_curve; $("lsmc-year").textContent = P.first_year + 8;
+  const c = $("f-lsmc"); legend(c, [{ name: "Realised future value (paths)", color: css("--context"), kind: "dot" }, { name: "Fitted continuation value", color: css("--series-1") }, { name: "Value of investing now", color: css("--series-2") }]);
+  let trig = null;
+  for (let i = 1; i < cv.length; i++) if (cv[i - 1].exercise_value <= cv[i - 1].continuation && cv[i].exercise_value > cv[i].continuation) { trig = cv[i].ne_price; break; }
+  const xmax = Math.max(...cv.map(r => r.ne_price)), pts = sc.filter(r => r.ne_price <= xmax && r.realised_future_value < 4e8).map(r => ({ x: r.ne_price, y: r.realised_future_value / 1e6, color: css("--context") }));
+  lineChart(c, { width: 760, height: 300, xlabel: "Removal price at the decision date (EUR/t)", ylabel: "Million EUR", points: pts, noTip: false,
+    series: [{ name: "Continuation", color: css("--series-1"), pts: cv.map(r => [r.ne_price, r.continuation / 1e6]) }, { name: "Investing now", color: css("--series-2"), pts: cv.map(r => [r.ne_price, r.exercise_value / 1e6]) }],
+    ylim: [-100, 300], fitNamed: true, vlines: trig ? [{ x: trig, label: "trigger ≈ " + trig.toFixed(0) + " EUR/t" }] : [], yfmt: v => v.toLocaleString("en-US") });
+})();
+
+// ---- 7 payoff and window
+(function () {
+  const K = 150, prem = 50, pts = f => d3(40, 300, 5).map(p => [p, f(p)]); const d3 = (a, b, s) => { const o = []; for (let v = a; v <= b; v += s) o.push(v); return o; };
+  const c = $("f-payoff"); legend(c, [{ name: "No support", color: css("--context") }, { name: "Fixed premium", color: css("--series-1") }, { name: "Symmetric CCfD", color: css("--series-2") }, { name: "Price floor / one-sided CCfD", color: css("--series-3") }]);
+  lineChart(c, { width: 520, height: 280, xlabel: "Market price (EUR/t)", ylabel: "EUR per tonne", series: [
+    { name: "No support", color: css("--context"), pts: pts(p => p) }, { name: "Fixed premium", color: css("--series-1"), pts: pts(p => p + prem) },
+    { name: "Symmetric CCfD", color: css("--series-2"), pts: pts(p => K) }, { name: "Floor / one-sided CCfD", color: css("--series-3"), pts: pts(p => Math.max(p, K)) }] });
+  const W = 520, H = 280, svg = el("svg", { viewBox: `0 0 ${W} ${H - 120}`, role: "img", "aria-label": "support window" }, $("f-window"));
+  const yrs = d3(P.first_year, P.first_year + P.ndates - 1, 1), u = (W - 40) / yrs.length;
+  yrs.forEach((yr, i) => { const open = yr <= P.first_year + 2;
+    el("rect", { x: 20 + i * u, y: 20, width: u - 3, height: 40, rx: 4, fill: open ? css("--series-3") : css("--grid") }, svg);
+    el("text", { x: 20 + i * u + (u - 3) / 2, y: 45, "text-anchor": "middle", class: open ? "onfill" : "muted" }, svg, yr); });
+  el("text", { x: 20, y: 14, class: "strong" }, svg, "Grant eligible"); el("text", { x: 20, y: 84, class: "muted" }, svg, "Waiting beyond 2028 forfeits the grant: some investment moves earlier.");
+})();
+
+// ---- 8 lock vs spot
+(function () {
+  const rows = DATA.paths.filter(r => r.factor === "ne"), t0 = P.first_year + 4, lock = rows.find(r => r.year === t0).path3;
+  const c = $("f-lock"); legend(c, [{ name: "Spot price", color: css("--context") }, { name: "Locked price", color: css("--series-1") }]);
+  lineChart(c, { width: 440, height: 230, xlabel: "Year", ylabel: "EUR/t", xticks: [P.first_year, P.first_year + 3, P.first_year + 6, P.first_year + 9], vlines: [{ x: t0, label: "investment" }],
+    series: [{ name: "Spot price", color: css("--context"), pts: rows.map(r => [r.year, r.path3]) }, { name: "Locked price", color: css("--series-1"), pts: rows.filter(r => r.year >= t0).map(r => [r.year, lock]) }] });
+})();
+
+// ---- 9 metrics
+(function () {
+  const m = DATA.metrics, base = m.find(r => r.scenario === "baseline");
+  const tiles = [["Immediate-decision NPV",m1(base.static_npv_eur) + " m", "invest now"], ["Option value", m1(base.option_value_eur) + " m", "best timing"], ["Value of waiting", m1(base.value_of_waiting_eur) + " m", "option − max(NPV, 0)"],
+    ["P(invest, window)", pct(base.p_invest_total), "share of paths"], ["P(invest by 2030)", pct(base.p_invest_by_2030), "cumulative"]];
+  for (const [l, v, s] of tiles) { const t = el("div", { class: "tile" }, $("tiles")); el("div", { class: "l" }, t, l); el("div", { class: "v" }, t, v); el("div", { class: "s" }, t, s + " · baseline"); }
+  const d = DATA.distribution, W = 520, H = 230, pad = { t: 10, r: 10, b: 30, l: 44 }, ymax = Math.max(...d.map(r => r.p_exercise)), yt = niceTicks(0, ymax, 4);
+  const x = lin(0, d.length, pad.l, W - pad.r), y = lin(0, yt[yt.length - 1], H - pad.b, pad.t), svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "exercise distribution" }, $("f-dist"));
+  for (const t of yt) { el("line", { x1: pad.l, x2: W - pad.r, y1: y(t), y2: y(t), stroke: css("--grid") }, svg); el("text", { x: pad.l - 6, y: y(t) + 4, "text-anchor": "end", class: "muted" }, svg, (100 * t).toFixed(0) + "%"); }
+  d.forEach((r, i) => { const h = y(0) - y(r.p_exercise), w = (W - pad.l - pad.r) / d.length - 4;
+    const b = el("rect", { x: x(i) + 2, y: y(r.p_exercise), width: w, height: Math.max(h, 0), rx: 3, fill: css("--series-1") }, svg);
+    el("title", {}, b, r.year + ": " + pct(r.p_exercise) + " invest this year, " + pct(r.p_cumulative) + " cumulative");
+    el("text", { x: x(i) + 2 + w / 2, y: H - 12, "text-anchor": "middle", class: "muted" }, svg, String(r.year).slice(2)); });
+  const items = m.filter(r => r.scenario !== "baseline" && isNum(r.acceleration_years)).sort((a, b) => b.acceleration_years - a.acceleration_years);
+  const W2 = 520, band = 28, pad2 = { t: 6, r: 50, b: 24, l: Math.max(...items.map(i => textW(i.scenario))) + 12 }, H2 = pad2.t + band * items.length + pad2.b;
+  const xs = lin(0, Math.max(...items.map(i => i.acceleration_years)) * 1.05, pad2.l, W2 - pad2.r), s2 = el("svg", { viewBox: `0 0 ${W2} ${H2}`, role: "img", "aria-label": "acceleration" }, $("f-accel"));
+  el("line", { x1: xs(0), x2: xs(0), y1: pad2.t, y2: H2 - pad2.b, stroke: css("--axis") }, s2);
+  items.forEach((r, i) => { const cy = pad2.t + band * i + band / 2;
+    el("text", { x: pad2.l - 8, y: cy + 4, "text-anchor": "end" }, s2, r.scenario);
+    const b = el("rect", { x: xs(0), y: cy - 8, width: Math.max(xs(Math.max(r.acceleration_years, 0)) - xs(0), 1), height: 16, rx: 3, fill: css("--series-2") }, s2);
+    el("title", {}, b, `${r.scenario}\nacceleration ${r.acceleration_years.toFixed(2)} years\npublic cost ${isNum(r.public_cost_eur) ? m1(r.public_cost_eur) + " m EUR" : "n/a"}`);
+    el("text", { x: xs(Math.max(r.acceleration_years, 0)) + 6, y: cy + 4, class: "strong" }, s2, r.acceleration_years.toFixed(2) + " y"); });
+})();
+
+
+// ---------------------------------------------------------------------------------------------------------------------
+// generated sections: status, input table, component catalogue
+// ---------------------------------------------------------------------------------------------------------------------
+const chip = (text, cls) => { const s = el("span", { class: "chip " + cls }, null, text); return s; };
+const STATUS_ICON = { assumption: "◇ assumption", source: "✓ source", derived: "◇ derived", setting: "· setting" };
+
+(function riskNeutral() {
+  const host = $("f-rn");
+  if (!DATA.rn_comparison || !DATA.rn_comparison.length) { el("p", {}, host, "Run scripts/21_risk_neutral.jl to generate this table."); return; }
+  const table = (head, rows) => {
+    const t = el("table", { class: "t wide" }, host), hd = el("tr", {}, el("thead", {}, t)), bd = el("tbody", {}, t);
+    for (const h of head) el("th", {}, hd, h);
+    for (const r of rows) { const tr = el("tr", {}, bd); for (const c of r) el("td", {}, tr, c); }
+  };
+  const num = (v, f) => v === null || v === undefined ? "–" : f(v);
+  table(["Factor", "Volatility σ", "Loading ρ on market proxy", "Risk premium π = λσρ (per year)", "λ"],
+        DATA.rn_calibration.map(r => [r.factor, r.sigma.toFixed(3), r.loading.toFixed(3), pct(r.premium_per_year), r.lambda.toFixed(3)]));
+  el("p", { class: "sub" }, host, "");
+  table(["Method", "Immediate-decision NPV", "Option value", "Value of waiting", "Probability of investing", "Mean decision year (censored)"],
+        DATA.rn_comparison.map(r => [r.method, m1(r.immediate_npv_eur), num(r.option_value_eur, m1), num(r.value_of_waiting_eur, m1),
+                                     pct(r.p_invest_total), r.expected_year_censored.toFixed(2)]));
+})();
+
+(function equalCost() {
+  const host = $("f-ec");
+  if (!DATA.ec_metrics || !DATA.ec_metrics.length) { el("p", {}, host, "Run scripts/22_equal_cost.jl to generate this table."); return; }
+  const scale = {}; for (const r of DATA.ec_matched) scale[r.method + "|" + r.scenario] = r.scale;
+  const num = (v, f) => v === null || v === undefined ? "–" : f(v);
+  const t = el("table", { class: "t wide" }, host), hd = el("tr", {}, el("thead", {}, t)), bd = el("tbody", {}, t);
+  for (const h of ["Method", "Instrument", "Scale", "Public cost", "Option value", "Probability of investing", "Acceleration (years)", "Cost per year of acceleration"]) el("th", {}, hd, h);
+  for (const r of DATA.ec_metrics) {
+    const tr = el("tr", {}, bd), s = scale[r.method + "|" + r.scenario];
+    el("td", {}, tr, r.method); el("td", {}, tr, r.scenario); el("td", { class: "n" }, tr, s === undefined ? "–" : s.toFixed(2));
+    el("td", { class: "n" }, tr, m1(r.public_cost_eur)); el("td", { class: "n" }, tr, m1(r.option_value_eur)); el("td", { class: "n" }, tr, pct(r.p_invest_total));
+    el("td", { class: "n" }, tr, num(r.acceleration_years, v => v.toFixed(2))); el("td", { class: "n" }, tr, num(r.cost_per_year_acceleration_eur, m1));
+  }
+})();
+
+(function gapSized() {
+  const host = $("f-gs"), ctl = $("f-gs-ctl");
+  if (!DATA.gs_metrics || !DATA.gs_metrics.length) { el("p", {}, host, "Run scripts/26_gap_sized.jl to generate this table."); return; }
+  const methods = [...new Set(DATA.gs_metrics.map(r => r.method))], shares = [...new Set(DATA.gs_metrics.map(r => r.gap_share))].sort((a, b) => a - b);
+  const ms = el("select", {}, ctl), ss = el("select", {}, ctl);
+  for (const m of methods) el("option", { value: m }, ms, m);
+  for (const s of shares) el("option", { value: String(s) }, ss, Math.round(100 * s) + "% of the gap");
+  ss.value = "1";
+  const info = el("p", { class: "sub" }, host), tbl = el("div", {}, host);
+  const num = (v, f) => v === null || v === undefined ? "–" : f(v);
+  function draw() {
+    tbl.replaceChildren();
+    const b = DATA.gs_baseline.find(r => r.method === ms.value);
+    info.textContent = b ? "Baseline: immediate-decision NPV " + m1(b.static_npv_eur) + " m, option value " + m1(b.option_value_eur) + " m, probability of investing " + pct(b.p_invest_total) + ", stored by 2035 " + Math.round(b.stored_total_2035_t / 1e3) + " kt." : "";
+    const t = el("table", { class: "t wide" }, tbl), hd = el("tr", {}, el("thead", {}, t)), bd = el("tbody", {}, t);
+    for (const h of ["Instrument", "Scale", "Public cost", "Probability of investing", "Extra stored by 2035 (kt)", "Public cost per extra tonne (EUR)", "Option value"]) el("th", {}, hd, h);
+    for (const r of DATA.gs_metrics) {
+      if (r.method !== ms.value || String(r.gap_share) !== ss.value) continue;
+      const tr = el("tr", {}, bd);
+      el("td", {}, tr, r.scenario); el("td", { class: "n" }, tr, num(r.scale, v => v.toFixed(2))); el("td", { class: "n" }, tr, m1(r.public_cost_eur));
+      el("td", { class: "n" }, tr, pct(r.p_invest_total)); el("td", { class: "n" }, tr, num(r.extra_stored_2035_t, v => Math.round(v / 1e3)));
+      el("td", { class: "n" }, tr, num(r.cost_per_extra_tonne_eur, v => v.toFixed(0))); el("td", { class: "n" }, tr, m1(r.option_value_eur));
+    }
+  }
+  ms.onchange = draw; ss.onchange = draw; draw();
+})();
+
+(function inputs() {
+  const rows = DATA.inputs, groups = ["all", ...new Set(rows.map(r => r.group))], states = ["all", "source", "derived", "setting"];
+  const tiles = $("input-tiles");
+  for (const s of states.slice(1)) {
+    const t = el("div", { class: "tile" }, tiles); el("div", { class: "l" }, t, STATUS_ICON[s]); el("div", { class: "v" }, t, String(rows.filter(r => r.status === s).length));
+    el("div", { class: "s" }, t, "of " + rows.length + " inputs");
+  }
+  const gs = $("in-group"), ss = $("in-status"), q = $("in-search"), tbl = $("in-table");
+  for (const g of groups) el("option", { value: g }, gs, g); for (const s of states) el("option", { value: s }, ss, s);
+  function draw() {
+    tbl.replaceChildren();
+    const hd = el("tr", {}, el("thead", {}, tbl));
+    for (const h of ["Group", "Input", "Unit", "Value", "Source and note", "Retrieved", "Status"]) el("th", {}, hd, h);
+    const bd = el("tbody", {}, tbl), needle = q.value.trim().toLowerCase();
+    for (const r of rows) {
+      if (gs.value !== "all" && r.group !== gs.value) continue;
+      if (ss.value !== "all" && r.status !== ss.value) continue;
+      if (needle && !(r.name + " " + r.source + " " + r.note).toLowerCase().includes(needle)) continue;
+      const tr = el("tr", {}, bd);
+      el("td", {}, tr, r.group); el("td", {}, tr, r.name); el("td", {}, tr, r.unit + (r.price_base_year ? " (" + r.price_base_year + " prices)" : ""));
+      el("td", { class: "n" }, tr, r.base_value);
+      const src = el("td", { class: "src" }, tr, r.source); if (r.note) el("div", { class: "note2" }, src, r.note);
+      el("td", {}, tr, r.retrieved); const st = el("td", {}, tr); st.appendChild(chip(STATUS_ICON[r.status], "st-" + r.status.replace(" ", "-")));
+    }
+  }
+  for (const e of [gs, ss]) e.addEventListener("change", draw); q.addEventListener("input", draw); draw();
+})();
+
+(function robustness() {
+  const rows = DATA.robustness || [];
+  if (!rows.length) { $("rb-table").parentNode.parentNode.style.display = "none"; return; }
+  const ms = $("rb-method"), gs = $("rb-group"), q = $("rb-search"), tbl = $("rb-table");
+  for (const m of [...new Set(rows.map(r => r.method))]) el("option", { value: m }, ms, m);
+  for (const g of ["all", ...new Set(rows.map(r => r.group))]) el("option", { value: g }, gs, g);
+  const f1 = x => (x === null || x === undefined || x === "") ? "–" : Number(x).toFixed(1), f2 = x => (x === null || x === undefined || x === "") ? "–" : Number(x).toFixed(2);
+  function draw() {
+    tbl.replaceChildren();
+    const hd = el("tr", {}, el("thead", {}, tbl));
+    for (const h of ["Group", "Variant", "NPV", "P(invest) %", "Grant 20%", "ETS contract", "Window grant"]) el("th", {}, hd, h);
+    const bd = el("tbody", {}, tbl), needle = q.value.trim().toLowerCase();
+    for (const r of rows) {
+      if (r.method !== ms.value) continue;
+      if (gs.value !== "all" && r.group !== gs.value) continue;
+      if (needle && !r.variant.toLowerCase().includes(needle)) continue;
+      const tr = el("tr", {}, bd);
+      el("td", {}, tr, r.group); el("td", {}, tr, r.variant);
+      el("td", { class: "n" }, tr, f1(r.npv_eur / 1e6)); el("td", { class: "n" }, tr, f1(100 * r.p_invest));
+      el("td", { class: "n" }, tr, f2(r.acc_grant)); el("td", { class: "n" }, tr, f2(r.acc_ets)); el("td", { class: "n" }, tr, f2(r.acc_window));
+    }
+  }
+  for (const e of [ms, gs]) e.addEventListener("change", draw); q.addEventListener("input", draw); draw();
+})();
+
+// hand-written background; keyed by the names in the code. A component without an entry is flagged on the page.
+const BACKGROUND = {
+  FixedPremium: { bg: "A payment per tonne of CO₂ stored, for a fixed number of years: the simplest operating support, like the per-tonne awards in tender schemes for CCS and BECCS. Award levels and durations of the Danish schemes still to be checked.", paper: "Level channel in isolation: how much does a higher expected revenue per tonne move the investment date?" },
+  CapexGrant: { bg: "A share of the investment cost paid out during construction, like investment aid in state-aid schemes. It cuts the capital at risk but does not depend on later prices, so it has no volatility channel.", paper: "Level benchmark, and the natural instrument to match on public cost against contracts for difference." },
+  CCfD: { bg: "Carbon contract for difference: the state pays the gap between an agreed strike price and the market price. Symmetric versions also collect when the market price is above the strike. Discussed in EU policy and used in several national schemes to de-risk low-carbon investment. The reference can be the ETS price (for fossil tonnes) or the removal-unit price (for biogenic tonnes).", paper: "Volatility channel: a symmetric contract flattens revenue risk (and removes upside); a one-sided version is a put option written by the state. Open question: which reference price a WtE plant should use." },
+  PriceFloor: { bg: "A guaranteed minimum price on removal units: the state pays only when the market price falls below the floor. Cheaper for the state than a symmetric contract at the same level because it never collects.", paper: "Volatility channel with a one-sided payoff; compared with the symmetric CCfD at equal expected public cost." },
+  TSCostReduction: { bg: "Public or shared transport and storage infrastructure (pipelines, terminals, storage sites) lowers the plant's cost per tonne from the year it is ready. The public cost can be set per tonne, as a lump sum, or as a user-fee recovery, which is why the accounting is still an open question.", paper: "Permanent level effect that does not depend on a tender; tests whether infrastructure is a cheaper way to accelerate than payments per tonne." },
+  SupportWindow: { bg: "Wraps another instrument and opens it only for decisions in a period, like a tender round or a scheme with a deadline. An award probability below one scales the expected effect.", paper: "Availability-window channel: a deadline rewards early investment, but can pull forward projects that would have waited." },
+  PriceLock: { bg: "The price-lock rule: the removal price is fixed at its value on the decision date; locked for the contract years, then the spot price.", paper: "Simple reference rule; the two mechanisms below are the main rules." },
+  OfftakeSpot: { bg: "Buyers of removal units sign multi-year offtake agreements before the plant is built. Modelled as a share φ of volume for M years at a locked price (1 + π) × the decision-date price; the rest is sold at spot.", paper: "Enabling-offtake premium: does contracting ahead (and paying a premium) move the investment date?" },
+  FullStacking: { bg: "The plant keeps all unit revenue whatever public support it receives (baseline reading of the current EU default for BECCS; to be verified against the delegated act).", paper: "Baseline stacking rule." },
+  Exclusion: { bg: "If the plant receives any public support it may not sell removal units.", paper: "Strictest rule: support and unit sales are alternatives." },
+  Clawback: { bg: "Units can be sold, but the state claws back a share of the unit revenue when support is received.", paper: "Intermediate rule; clawed-back revenue counts as negative public cost." },
+  ProportionalAttribution: { bg: "The share of tonnes that can be sold as units equals unit revenue divided by unit revenue plus public support (Öko-Institut proposal). Both sides depend on the share, so it is solved by fixed-point iteration.", paper: "Rule that splits each tonne between units and support in proportion to what each contributes." }
+};
+
+function rich(parent, s) { s.split(/(`[^`]*`)/).forEach(t => t.startsWith("`") && t.length > 1 ? el("code", {}, parent, t.slice(1, -1)) : parent.appendChild(document.createTextNode(t))); }
+(function catalog() {
+  const comps = DATA.components;
+  function render(parent, kinds) {
+    for (const kind of kinds) {
+      const items = comps.filter(c => c.kind === kind);
+      el("p", { class: "rowlabel" }, parent, kind[0].toUpperCase() + kind.slice(1) + "s (" + items.length + ")");
+      const g = el("div", { class: "grid c2" }, parent);
+      for (const c of items) {
+        const card = el("div", { class: "card cat" }, g), h = el("h3", {}, card);
+        h.appendChild(document.createTextNode(c.name + " ")); if (c.channel) h.appendChild(chip(c.channel, "ch"));
+        if (c.signature) el("code", { class: "sig" }, card, c.signature);
+        rich(el("p", { class: "sub" }, card), c.doc.replace(/\s*Channel: [^.]*\./, ""));
+        const b = BACKGROUND[c.name];
+        if (b) {
+          const p1 = el("p", {}, card); el("b", {}, p1, "Background. "); p1.appendChild(document.createTextNode(b.bg));
+        } else el("p", {}, card);
+        el("p", { class: "fields" }, card, "Fields: " + (c.fields || "none"));
+      }
+    }
+  }
+  render($("f-catalog-instr"), ["policy instrument"]);
+  render($("f-catalog-rules"), ["removal rule", "stacking rule"]);
+})();
+
+$("toggle-all").addEventListener("click", e => {
+  const ds = document.querySelectorAll("details"), open = [...ds].some(d => d.open);
+  ds.forEach(d => d.open = !open); e.target.textContent = open ? "Expand theory blocks" : "Collapse theory blocks";
+});
+
+$("foot").textContent = "Generated " + DATA.provenance.created + " · parameter hash " + DATA.provenance.params_hash.slice(0, 12) + " · illustration data: scripts/40_methodology_data.jl, page: scripts/42_methodology_report.jl";
+</script>
+</body>
+</html>

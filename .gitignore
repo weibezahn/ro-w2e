@@ -1,0 +1,12 @@
+# raw data: published only as a manifest (URL, date, checksum) and a download script
+data/raw/*
+!data/raw/MANIFEST.csv
+
+# logs, temporary and system files
+*.log
+*.tmp
+*.aux
+*.bbl
+*.blg
+.DS_Store
+Thumbs.db

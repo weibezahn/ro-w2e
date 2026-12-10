@@ -1,0 +1,22 @@
+# Brownian volatility of the log EU ETS price: month-end prices from EEX primary-auction clearing prices, 2018-2026 (scripts/16_calibrate_ets.jl)
+sigma = 0.35169429307479483
+se_sigma = 0.024269211906817214
+n_returns = 106
+sample_from = "2018-01-01"
+sigma_daily_returns = 0.41885228113193035
+sigma_monthly_mean = 0.29200345387532356
+# other samples: all years 2012-2026, and 2012-2017
+sigma_full_2012_2026 = 0.4598989156157655
+se_sigma_full_2012_2026 = 0.024443351584419425
+sigma_2012_2017 = 0.5818763205237237
+variance_ratio_break = 2.7373524922699453
+first_date = "2012-01-03"
+last_date = "2026-11-19"
+last_price = 81.31
+kappa_ou_monthly = 0.5502452423965808
+se_kappa_ou_monthly = 0.19301444364977255
+# current state: log of (mean of the last 20 auction prices / expected price of the first model year)
+y0 = -0.013836078601936077
+recent_mean_price = 87.60650000000001
+reference_price = 88.82705479452055
+recent_window_start = "2026-10-20"
